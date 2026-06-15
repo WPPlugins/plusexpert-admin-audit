@@ -3,7 +3,7 @@
  * Plugin Name:       PlusExpert Admin Audit
  * Plugin URI:        https://plusexpert.cl/plugins/
  * Description:       Monitor suspicious administrator activity and improve visibility over sensitive WordPress admin access.
- * Version:           1.6.15
+ * Version:           1.8.0
  * Author:            PlusExpert
  * Author URI:        https://plusexpert.cl
  * License:           GPLv2 or later
@@ -18,10 +18,11 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'PEAA_VERSION', '1.6.15' );
-define( 'PEAA_DIR',     plugin_dir_path( __FILE__ ) );
-define( 'PEAA_URL',     plugin_dir_url( __FILE__ ) );
-define( 'PEAA_SLUG',    'plusexpert-admin-audit' );
+define( 'PEAA_VERSION',     '1.8.0' );
+define( 'PEAA_DIR',         plugin_dir_path( __FILE__ ) );
+define( 'PEAA_URL',         plugin_dir_url( __FILE__ ) );
+define( 'PEAA_SLUG',        'plusexpert-admin-audit' );
+define( 'PEXP_ROOT_SLUG',   'plusexpert' );
 
 // ── Módulos core (lógica sin cambios) ────────────────────────────────────────
 require_once PEAA_DIR . 'includes/detector.php';
@@ -100,7 +101,7 @@ function peaa_maybe_migrate_persistent_states(): void {
  * Registrar assets solo en las páginas del plugin.
  */
 function peaa_enqueue_assets( string $hook ): void {
-    if ( strpos( $hook, PEAA_SLUG ) === false ) {
+    if ( strpos( $hook, PEAA_SLUG ) === false && $hook !== 'toplevel_page_' . PEXP_ROOT_SLUG ) {
         return;
     }
 
@@ -140,6 +141,19 @@ function peaa_enqueue_assets( string $hook ): void {
         ],
     ] );
 }
+
+function peaa_menu_styles(): void {
+    ?>
+    <style id="peaa-menu-styles">
+        #adminmenu #toplevel_page_plusexpert .wp-submenu a[href="admin.php?page=<?php echo esc_attr( PEAA_SLUG ); ?>-log"],
+        #adminmenu #toplevel_page_plusexpert .wp-submenu a[href="admin.php?page=<?php echo esc_attr( PEAA_SLUG ); ?>-pro"] {
+            padding-left: 36px;
+        }
+    </style>
+    <?php
+}
+
+add_action( 'admin_head', 'peaa_menu_styles' );
 
 register_activation_hook( __FILE__, function (): void {
     add_option( 'peaa_action_log',    [] );

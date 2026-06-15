@@ -32,7 +32,7 @@ function peaa_render_log(): void {
         </div>
 
         <p>
-            <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEAA_SLUG ) ); ?>" class="button">
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEXP_ROOT_SLUG ) ); ?>" class="button">
                 ← Volver al panel
             </a>
         </p>
