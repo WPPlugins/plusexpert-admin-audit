@@ -4,7 +4,7 @@ Tags: security, admin audit, suspicious admin, user monitoring, admin security
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,8 @@ https://plusexpert.cl/plugins/
 5. Action history log
 
 == Changelog ==
+= 1.8.1 =
+* Fix updates.
 
 = 1.8.0 =
 * Introduced PlusExpert ecosystem menu structure.
