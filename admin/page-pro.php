@@ -49,6 +49,16 @@ function peaa_render_pro(): void {
             </div>
         </div>
 
+        <?php // ── NAVEGACIÓN POR PESTAÑAS ───────────────────────────────────── ?>
+        <nav class="nav-tab-wrapper">
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEAA_SLUG ) ); ?>"
+               class="nav-tab dashicons-before dashicons-search">Escanear</a>
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEAA_SLUG . '-log' ) ); ?>"
+               class="nav-tab dashicons-before dashicons-list-view">Historial</a>
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEAA_SLUG . '-pro' ) ); ?>"
+               class="nav-tab nav-tab-active dashicons-before dashicons-star-filled">Pro</a>
+        </nav>
+
         <div class="peaa-section">
             <div class="peaa-section__header">
                 <h2><span class="dashicons dashicons-chart-bar"></span> Comparativa Free vs Pro</h2>

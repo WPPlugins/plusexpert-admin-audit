@@ -31,11 +31,15 @@ function peaa_render_log(): void {
             </div>
         </div>
 
-        <p>
-            <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEXP_ROOT_SLUG ) ); ?>" class="button">
-                ← Volver al panel
-            </a>
-        </p>
+        <?php // ── NAVEGACIÓN POR PESTAÑAS ───────────────────────────────────── ?>
+        <nav class="nav-tab-wrapper">
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEAA_SLUG ) ); ?>"
+               class="nav-tab dashicons-before dashicons-search">Escanear</a>
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEAA_SLUG . '-log' ) ); ?>"
+               class="nav-tab nav-tab-active dashicons-before dashicons-list-view">Historial</a>
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEAA_SLUG . '-pro' ) ); ?>"
+               class="nav-tab dashicons-before dashicons-star-filled">Pro</a>
+        </nav>
 
         <div class="peaa-summary-bar">
             <div class="peaa-card">

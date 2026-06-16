@@ -39,12 +39,12 @@ function peaa_register_menu(): void {
         'Auditoría de Administradores — PlusExpert Admin Audit',
         'Admin Audit',
         'manage_options',
-        PEXP_ROOT_SLUG,
+        PEAA_SLUG,
         'peaa_render_dashboard'
     );
 
     add_submenu_page(
-        PEXP_ROOT_SLUG,
+        null,
         'Historial de Acciones — PlusExpert Admin Audit',
         'Historial',
         'manage_options',
@@ -53,7 +53,7 @@ function peaa_register_menu(): void {
     );
 
     add_submenu_page(
-        PEXP_ROOT_SLUG,
+        null,
         'PlusExpert Admin Audit Pro',
         'Pro',
         'manage_options',
@@ -61,17 +61,5 @@ function peaa_register_menu(): void {
         'peaa_render_pro'
     );
 
-    add_submenu_page(
-        null,
-        '',
-        '',
-        'manage_options',
-        PEAA_SLUG,
-        'peaa_legacy_redirect'
-    );
-}
-
-function peaa_legacy_redirect(): void {
-    wp_safe_redirect( admin_url( 'admin.php?page=' . PEXP_ROOT_SLUG ) );
-    exit;
+    remove_submenu_page( PEXP_ROOT_SLUG, PEXP_ROOT_SLUG );
 }

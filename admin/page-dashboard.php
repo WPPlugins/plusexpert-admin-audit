@@ -42,6 +42,16 @@ function peaa_render_dashboard(): void {
             </div>
         </div>
 
+        <?php // ── NAVEGACIÓN POR PESTAÑAS ───────────────────────────────────── ?>
+        <nav class="nav-tab-wrapper">
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEAA_SLUG ) ); ?>"
+               class="nav-tab nav-tab-active dashicons-before dashicons-search">Escanear</a>
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEAA_SLUG . '-log' ) ); ?>"
+               class="nav-tab dashicons-before dashicons-list-view">Historial</a>
+            <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEAA_SLUG . '-pro' ) ); ?>"
+               class="nav-tab dashicons-before dashicons-star-filled">Pro</a>
+        </nav>
+
         <?php // ── NOTICE ────────────────────────────────────────────────────── ?>
         <div id="peaa-notice" class="peaa-notice" style="display:none;" role="alert"></div>
 
@@ -73,7 +83,6 @@ function peaa_render_dashboard(): void {
                     <?php if ( $log_stats['total'] > 0 ) : ?>
                     <p class="peaa-scan-idle__hint">
                         <?php echo esc_html( $log_stats['total'] ); ?> acción<?php echo $log_stats['total'] !== 1 ? 'es' : ''; ?> registrada<?php echo $log_stats['total'] !== 1 ? 's' : ''; ?> en el historial.
-                        <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEAA_SLUG . '-log' ) ); ?>">Ver historial →</a>
                     </p>
                     <?php endif; ?>
                 </div>
@@ -220,8 +229,6 @@ function peaa_render_results( array $data, array $vis_data ): void {
         <span class="peaa-rescan-ts">
             Escaneo completado: <strong id="peaa-last-ts"></strong>
         </span>
-        <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEAA_SLUG . '-log' ) ); ?>"
-           class="peaa-rescan-loglink">Ver historial completo →</a>
     </div>
 
     <?php // ── Tabla principal ───────────────────────────────────────────────── ?>
