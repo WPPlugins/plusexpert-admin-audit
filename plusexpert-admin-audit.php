@@ -3,7 +3,7 @@
  * Plugin Name:       PlusExpert Admin Audit
  * Plugin URI:        https://plusexpert.cl/plugins/
  * Description:       Monitor suspicious administrator activity and improve visibility over sensitive WordPress admin access.
- * Version:           1.8.3
+ * Version:           1.8.4
  * Author:            PlusExpert
  * Author URI:        https://plusexpert.cl
  * License:           GPLv2 or later
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'PEAA_VERSION',     '1.8.3' );
+define( 'PEAA_VERSION',     '1.8.4' );
 define( 'PEAA_DIR',         plugin_dir_path( __FILE__ ) );
 define( 'PEAA_URL',         plugin_dir_url( __FILE__ ) );
 define( 'PEAA_SLUG',        'plusexpert-admin-audit' );
