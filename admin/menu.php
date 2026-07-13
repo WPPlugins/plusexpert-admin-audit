@@ -24,8 +24,8 @@ function peaa_register_menu(): void {
 
     if ( ! $root_exists ) {
         add_menu_page(
-            'PlusExpert',
-            'PlusExpert',
+            'PlusExpert Admin Audit',
+            'PlusExpert Admin Audit',
             'manage_options',
             PEXP_ROOT_SLUG,
             'peaa_render_dashboard',
@@ -37,14 +37,14 @@ function peaa_register_menu(): void {
     add_submenu_page(
         PEXP_ROOT_SLUG,
         'Auditoría de Administradores — PlusExpert Admin Audit',
-        'Admin Audit',
+        'Dashboard',
         'manage_options',
         PEAA_SLUG,
         'peaa_render_dashboard'
     );
 
     add_submenu_page(
-        null,
+        PEXP_ROOT_SLUG,
         'Historial de Acciones — PlusExpert Admin Audit',
         'Historial',
         'manage_options',
@@ -53,7 +53,7 @@ function peaa_register_menu(): void {
     );
 
     add_submenu_page(
-        null,
+        PEXP_ROOT_SLUG,
         'PlusExpert Admin Audit Pro',
         'Pro',
         'manage_options',
