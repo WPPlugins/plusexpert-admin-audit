@@ -49,7 +49,7 @@ function peaa_render_dashboard(): void {
             <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEAA_SLUG . '-log' ) ); ?>"
                class="nav-tab dashicons-before dashicons-list-view">Historial</a>
             <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEAA_SLUG . '-pro' ) ); ?>"
-               class="nav-tab dashicons-before dashicons-star-filled">Pro</a>
+               class="nav-tab dashicons-before dashicons-star-filled">Comparativa</a>
         </nav>
 
         <?php // ── NOTICE ────────────────────────────────────────────────────── ?>

@@ -54,8 +54,8 @@ function peaa_register_menu(): void {
 
     add_submenu_page(
         PEXP_ROOT_SLUG,
-        'PlusExpert Admin Audit Pro',
-        'Pro',
+        'Comparativa — PlusExpert Admin Audit',
+        'Comparativa',
         'manage_options',
         PEAA_SLUG . '-pro',
         'peaa_render_pro'

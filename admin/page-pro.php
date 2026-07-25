@@ -41,7 +41,7 @@ function peaa_render_pro(): void {
                     <span class="dashicons dashicons-star-filled"></span>
                 </div>
                 <div class="peaa-header__text">
-                    <h1 class="peaa-header__title">PlusExpert Admin Audit Pro</h1>
+                    <h1 class="peaa-header__title">Comparativa</h1>
                     <p class="peaa-header__desc">
                         Obt&eacute;n monitoreo avanzado y alertas inteligentes para proteger tus sitios WordPress.
                     </p>
@@ -56,7 +56,7 @@ function peaa_render_pro(): void {
             <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEAA_SLUG . '-log' ) ); ?>"
                class="nav-tab dashicons-before dashicons-list-view">Historial</a>
             <a href="<?php echo esc_url( admin_url( 'admin.php?page=' . PEAA_SLUG . '-pro' ) ); ?>"
-               class="nav-tab nav-tab-active dashicons-before dashicons-star-filled">Pro</a>
+               class="nav-tab nav-tab-active dashicons-before dashicons-star-filled">Comparativa</a>
         </nav>
 
         <div class="peaa-section">

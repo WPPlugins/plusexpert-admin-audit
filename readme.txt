@@ -4,7 +4,7 @@ Tags: security, admin audit, suspicious admin, user monitoring, admin security
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.8.5
+Stable tag: 1.8.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,16 @@ https://plusexpert.cl/plugins/
 5. Action history log
 
 == Changelog ==
+= 1.8.6 =
+* Mantenimiento y preparaci&oacute;n para publicaci&oacute;n.
+* Renombrado "Pro" a "Comparativa" en la interfaz del plugin gratuito.
+* Mejoras de consistencia en etiquetas y navegaci&oacute;n.
+* Sin cambios funcionales en auditor&iacute;a ni registros.
+
+= 1.8.5 =
+* Improved admin menu naming.
+* Dashboard, History and Pro navigation.
+
 = 1.8.4 =
 * Arreglo menores
 
@@ -116,6 +126,9 @@ https://plusexpert.cl/plugins/
 
 == Upgrade Notice ==
 
+= 1.8.6 =
+Mantenimiento e interfaz renombrada para mejor claridad. Sin cambios funcionales.
+
 = 1.8.3 =
 Nueva navegación simplificada e integración con el ecosistema PlusExpert. Mejor acceso a Escanear, Historial y Pro.
 
@@ -130,14 +143,3 @@ Reorganización del menú: Admin Audit ahora es parte del menú raíz PlusExpert
 
 = 1.6.15 =
 WordPress.org compliance release. All license gated features removed. Free plugin fully standalone.
-
-
-= 0.9.1 =
-* Improved admin menu naming.
-* Renamed the main submenu to Dashboard.
-* Added History and Pro entries to the root menu.
-
-
-= 1.8.5 =
-* Improved admin menu naming.
-* Dashboard, History and Pro navigation.
