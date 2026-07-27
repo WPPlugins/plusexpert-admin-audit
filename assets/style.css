@@ -319,8 +319,55 @@
 .peaa-upgrade-card__content p { margin: 0; color: var(--peaa-text-dim); font-size: .85rem; line-height: 1.5; }
 .peaa-upgrade-card__action { flex-shrink: 0; }
 
-/* ── Comparison table columns ───────────────────────────────────────────── */
-.peaa-col-check { width: 60px; text-align: center; }
+/* ── Comparison table ─────────────────────────────────────────────────── */
+.peaa-comp-table { table-layout: auto !important; }
+.peaa-comp-table thead th:first-child { width: auto; }
+.peaa-col-check { width: 70px; text-align: center; }
+
+/* Column header colors */
+.peaa-comp-col-free { background: #6b7280 !important; color: #fff !important; }
+.peaa-comp-col-pro  { background: #2271b1 !important; color: #fff !important; }
+.peaa-comp-col-elite{ background: #b8860b !important; color: #fff !important; }
+
+/* Category header row */
+.peaa-comp-category td {
+    background: #f0f6fc !important;
+    font-weight: 700 !important;
+    font-size: .78rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: .06em !important;
+    color: #0c4a6e !important;
+    padding: 18px 12px 8px !important;
+    border-bottom: 2px solid #2271b1 !important;
+}
+.peaa-comp-category:first-of-type td {
+    padding-top: 8px !important;
+}
+
+/* Feature cell */
+.peaa-comp-feature { font-size: .88rem !important; }
+
+/* Exclusive badge */
+.peaa-comp-exclusive {
+    display: inline-block;
+    font-size: .62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #b8860b;
+    background: #fef9e7;
+    border: 1px solid #f9e4a5;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    letter-spacing: .04em;
+}
+
+/* PRO checkmark */
+.peaa-comp-pro-check { color: #2271b1 !important; }
+
+/* ELITE checkmark */
+.peaa-comp-elite-check { color: #b8860b !important; }
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 @media screen and (max-width: 900px) {

@@ -1,6 +1,6 @@
 <?php
 /**
- * page-pro.php — Página informativa de PlusExpert Admin Audit Pro.
+ * page-pro.php — P&aacute;gina informativa de PlusExpert Admin Audit Pro.
  *
  * @package PlusExpertAdminAudit
  */
@@ -14,23 +14,38 @@ function peaa_render_pro(): void {
         wp_die( 'No tienes permisos para ver esta p&aacute;gina.' );
     }
 
-    $features = [
-        [ 'label' => 'Escaneo de administradores',                           'free' => true,  'pro' => true ],
-        [ 'label' => 'Reparaci&oacute;n de administradores sospechosos',      'free' => true,  'pro' => true ],
-        [ 'label' => 'Detecci&oacute;n de hooks de visibilidad',              'free' => true,  'pro' => true ],
-        [ 'label' => 'Historial de eventos',                                  'free' => false, 'pro' => true ],
-        [ 'label' => 'Alertas por email',                                     'free' => false, 'pro' => true ],
-        [ 'label' => 'Nuevo administrador creado',                            'free' => false, 'pro' => true ],
-        [ 'label' => 'Usuario promovido a administrador',                     'free' => false, 'pro' => true ],
-        [ 'label' => 'Login de administrador',                                'free' => false, 'pro' => true ],
-        [ 'label' => 'Login administrador desde nueva IP',                    'free' => false, 'pro' => true ],
-        [ 'label' => 'Cambio de email administrador',                         'free' => false, 'pro' => true ],
-        [ 'label' => 'Cambio del correo principal del sitio',                 'free' => false, 'pro' => true ],
-        [ 'label' => 'Cambio de contrase&ntilde;a administrador',              'free' => false, 'pro' => true ],
-        [ 'label' => 'Plugin activado',                                       'free' => false, 'pro' => true ],
-        [ 'label' => 'Plugin desactivado',                                    'free' => false, 'pro' => true ],
-        [ 'label' => 'M&uacute;ltiples intentos fallidos admin',               'free' => false, 'pro' => true ],
-        [ 'label' => 'Soporte prioritario',                                   'free' => false, 'pro' => true ],
+    $groups = [
+        'FUNCIONES BASE' => [
+            [ 'label' => 'Escaneo de administradores',                           'free' => true,  'pro' => true,  'elite' => true ],
+            [ 'label' => 'Reparaci&oacute;n de administradores sospechosos',      'free' => true,  'pro' => true,  'elite' => true ],
+            [ 'label' => 'Detecci&oacute;n de hooks de visibilidad',              'free' => true,  'pro' => true,  'elite' => true ],
+        ],
+        'MONITORIZACI&Oacute;N' => [
+            [ 'label' => 'Historial de eventos',                                  'free' => false, 'pro' => true,  'elite' => true ],
+            [ 'label' => 'Alertas por email',                                     'free' => false, 'pro' => true,  'elite' => true ],
+            [ 'label' => 'Nuevo administrador creado',                            'free' => false, 'pro' => true,  'elite' => true ],
+            [ 'label' => 'Usuario promovido a administrador',                     'free' => false, 'pro' => true,  'elite' => true ],
+            [ 'label' => 'Login de administrador',                                'free' => false, 'pro' => true,  'elite' => true ],
+            [ 'label' => 'Login administrador desde nueva IP',                    'free' => false, 'pro' => true,  'elite' => true ],
+            [ 'label' => 'Cambio de email del administrador',                     'free' => false, 'pro' => true,  'elite' => true ],
+            [ 'label' => 'Cambio del correo principal del sitio',                 'free' => false, 'pro' => true,  'elite' => true ],
+            [ 'label' => 'Cambio de contrase&ntilde;a del administrador',          'free' => false, 'pro' => true,  'elite' => true ],
+            [ 'label' => 'Plugin activado',                                       'free' => false, 'pro' => true,  'elite' => true ],
+            [ 'label' => 'Plugin desactivado',                                    'free' => false, 'pro' => true,  'elite' => true ],
+            [ 'label' => 'M&uacute;ltiples intentos fallidos admin',               'free' => false, 'pro' => true,  'elite' => true ],
+        ],
+        'M&Oacute;DULOS PRO' => [
+            [ 'label' => 'Protecci&oacute;n de Plugins',                          'free' => false, 'pro' => true,  'elite' => true ],
+            [ 'label' => 'Monitorizaci&oacute;n',                                  'free' => false, 'pro' => true,  'elite' => true ],
+        ],
+        'TECNOLOG&Iacute;AS ELITE' => [
+            [ 'label' => 'Lock',                                                  'free' => false, 'pro' => false, 'elite' => true, 'exclusive' => true ],
+            [ 'label' => 'Integrity',                                             'free' => false, 'pro' => false, 'elite' => true, 'exclusive' => true ],
+            [ 'label' => 'Hardening',                                             'free' => false, 'pro' => false, 'elite' => true, 'exclusive' => true ],
+        ],
+        'SOPORTE' => [
+            [ 'label' => 'Soporte prioritario',                                   'free' => false, 'pro' => true,  'elite' => true ],
+        ],
     ];
     ?>
     <div class="wrap peaa-wrap">
@@ -61,25 +76,38 @@ function peaa_render_pro(): void {
 
         <div class="peaa-section">
             <div class="peaa-section__header">
-                <h2><span class="dashicons dashicons-chart-bar"></span> Comparativa Free vs Pro</h2>
+                <h2><span class="dashicons dashicons-chart-bar"></span> Comparativa Free vs PRO, ELITE</h2>
                 <p class="peaa-section__desc">
                     La versi&oacute;n gratuita incluye herramientas esenciales de auditor&iacute;a. La versi&oacute;n Pro agrega monitoreo proactivo, alertas por email y soporte prioritario.
                 </p>
             </div>
 
             <div class="peaa-table-wrap">
-                <table class="peaa-table wp-list-table widefat fixed striped">
+                <table class="peaa-table peaa-comp-table wp-list-table widefat fixed">
                     <thead>
                         <tr>
                             <th>Funci&oacute;n</th>
-                            <th class="peaa-col-check">Free</th>
-                            <th class="peaa-col-check">Pro</th>
+                            <th class="peaa-col-check peaa-comp-col-free">FREE</th>
+                            <th class="peaa-col-check peaa-comp-col-pro">PRO</th>
+                            <th class="peaa-col-check peaa-comp-col-elite">ELITE</th>
                         </tr>
                     </thead>
                     <tbody>
+                        <?php
+                        $first = true;
+                        foreach ( $groups as $category => $features ) :
+                        ?>
+                        <tr class="peaa-comp-category">
+                            <td colspan="4"><?php echo esc_html( $category ); ?></td>
+                        </tr>
                         <?php foreach ( $features as $f ) : ?>
                         <tr>
-                            <td><?php echo esc_html( $f['label'] ); ?></td>
+                            <td class="peaa-comp-feature">
+                                <?php echo esc_html( $f['label'] ); ?>
+                                <?php if ( ! empty( $f['exclusive'] ) ) : ?>
+                                    <span class="peaa-comp-exclusive">EXCLUSIVO</span>
+                                <?php endif; ?>
+                            </td>
                             <td class="peaa-col-check">
                                 <?php if ( $f['free'] ) : ?>
                                     <span class="dashicons dashicons-yes-alt" style="color:#00a32a;"></span>
@@ -88,9 +116,21 @@ function peaa_render_pro(): void {
                                 <?php endif; ?>
                             </td>
                             <td class="peaa-col-check">
-                                <span class="dashicons dashicons-yes-alt" style="color:#4f46e5;"></span>
+                                <?php if ( $f['pro'] ) : ?>
+                                    <span class="dashicons dashicons-yes-alt peaa-comp-pro-check"></span>
+                                <?php else : ?>
+                                    <span style="color:#ccc;">&mdash;</span>
+                                <?php endif; ?>
+                            </td>
+                            <td class="peaa-col-check">
+                                <?php if ( $f['elite'] ) : ?>
+                                    <span class="dashicons dashicons-yes-alt peaa-comp-elite-check"></span>
+                                <?php else : ?>
+                                    <span style="color:#ccc;">&mdash;</span>
+                                <?php endif; ?>
                             </td>
                         </tr>
+                        <?php endforeach; ?>
                         <?php endforeach; ?>
                     </tbody>
                 </table>
@@ -99,15 +139,15 @@ function peaa_render_pro(): void {
 
         <div class="peaa-upgrade-card">
             <div class="peaa-upgrade-card__content">
-                <h2>&iquest;Listo para monitoreo avanzado?</h2>
-                <p>Obt&eacute;n notificaciones por email, historial de eventos y soporte prioritario con PlusExpert Admin Audit Pro.</p>
+                <h2>Lleva la seguridad de WordPress al siguiente nivel</h2>
+                <p>PlusExpert Admin Audit PRO incorpora monitorizaci&oacute;n, protecci&oacute;n activa y herramientas profesionales para ayudarte a detectar y responder a incidentes de seguridad desde un &uacute;nico lugar.</p>
             </div>
             <div class="peaa-upgrade-card__action">
-                <a href="<?php echo esc_url( 'https://plusexpert.cl/plugins/' ); ?>"
+                <a href="<?php echo esc_url( PEAA_PRO_URL ); ?>"
                    class="button button-primary button-hero"
                    target="_blank"
                    rel="noopener noreferrer">
-                    Obtener PlusExpert Pro
+                    Actualizar a PRO
                 </a>
             </div>
         </div>

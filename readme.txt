@@ -4,7 +4,7 @@ Tags: security, admin audit, suspicious admin, user monitoring, admin security
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.8.6
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,16 @@ https://plusexpert.cl/plugins/
 5. Action history log
 
 == Changelog ==
+= 1.9.0 =
+* Improved the feature comparison screen with categorized sections.
+* Added FREE, PRO and ELITE edition comparison.
+* Improved visual hierarchy for comparison categories.
+* Updated edition icons with dedicated branding colors.
+* Updated the comparison call-to-action to "Upgrade to PRO".
+* Added direct link to the official PlusExpert Admin Audit product page.
+* Refined comparison messaging to better reflect the current product lineup.
+* Various UI consistency improvements and visual polish.
+
 = 1.8.6 =
 * Mantenimiento y preparaci&oacute;n para publicaci&oacute;n.
 * Renombrado "Pro" a "Comparativa" en la interfaz del plugin gratuito.
@@ -125,6 +135,9 @@ https://plusexpert.cl/plugins/
 * UI and monitoring improvements
 
 == Upgrade Notice ==
+
+= 1.9.0 =
+New categorized comparison screen with FREE, PRO and ELITE editions. Improved visual hierarchy and branding. No functional changes to the audit engine.
 
 = 1.8.6 =
 Mantenimiento e interfaz renombrada para mejor claridad. Sin cambios funcionales.
