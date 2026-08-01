@@ -16,35 +16,23 @@ function peaa_render_pro(): void {
 
     $groups = [
         'FUNCIONES BASE' => [
-            [ 'label' => 'Escaneo de administradores',                           'free' => true,  'pro' => true,  'elite' => true ],
-            [ 'label' => 'Reparaci&oacute;n de administradores sospechosos',      'free' => true,  'pro' => true,  'elite' => true ],
-            [ 'label' => 'Detecci&oacute;n de hooks de visibilidad',              'free' => true,  'pro' => true,  'elite' => true ],
+            [ 'label' => 'Escaneo manual',                            'free' => true,  'pro' => true ],
+            [ 'label' => 'Detecci&oacute;n de administradores ocultos', 'free' => true,  'pro' => true ],
+            [ 'label' => 'Reparaci&oacute;n de administradores sospechosos', 'free' => true,  'pro' => true ],
+            [ 'label' => 'Detecci&oacute;n de hooks de ocultaci&oacute;n', 'free' => true,  'pro' => true ],
         ],
-        'MONITORIZACI&Oacute;N' => [
-            [ 'label' => 'Historial de eventos',                                  'free' => false, 'pro' => true,  'elite' => true ],
-            [ 'label' => 'Alertas por email',                                     'free' => false, 'pro' => true,  'elite' => true ],
-            [ 'label' => 'Nuevo administrador creado',                            'free' => false, 'pro' => true,  'elite' => true ],
-            [ 'label' => 'Usuario promovido a administrador',                     'free' => false, 'pro' => true,  'elite' => true ],
-            [ 'label' => 'Login de administrador',                                'free' => false, 'pro' => true,  'elite' => true ],
-            [ 'label' => 'Login administrador desde nueva IP',                    'free' => false, 'pro' => true,  'elite' => true ],
-            [ 'label' => 'Cambio de email del administrador',                     'free' => false, 'pro' => true,  'elite' => true ],
-            [ 'label' => 'Cambio del correo principal del sitio',                 'free' => false, 'pro' => true,  'elite' => true ],
-            [ 'label' => 'Cambio de contrase&ntilde;a del administrador',          'free' => false, 'pro' => true,  'elite' => true ],
-            [ 'label' => 'Plugin activado',                                       'free' => false, 'pro' => true,  'elite' => true ],
-            [ 'label' => 'Plugin desactivado',                                    'free' => false, 'pro' => true,  'elite' => true ],
-            [ 'label' => 'M&uacute;ltiples intentos fallidos admin',               'free' => false, 'pro' => true,  'elite' => true ],
-        ],
-        'M&Oacute;DULOS PRO' => [
-            [ 'label' => 'Protecci&oacute;n de Plugins',                          'free' => false, 'pro' => true,  'elite' => true ],
-            [ 'label' => 'Monitorizaci&oacute;n',                                  'free' => false, 'pro' => true,  'elite' => true ],
-        ],
-        'TECNOLOG&Iacute;AS ELITE' => [
-            [ 'label' => 'Lock',                                                  'free' => false, 'pro' => false, 'elite' => true, 'exclusive' => true ],
-            [ 'label' => 'Integrity',                                             'free' => false, 'pro' => false, 'elite' => true, 'exclusive' => true ],
-            [ 'label' => 'Hardening',                                             'free' => false, 'pro' => false, 'elite' => true, 'exclusive' => true ],
+        'FUNCIONES PRO' => [
+            [ 'label' => 'Sitio Protegido',                           'free' => false, 'pro' => true ],
+            [ 'label' => 'Monitoring continuo',                        'free' => false, 'pro' => true ],
+            [ 'label' => 'Registro de Incidentes',                     'free' => false, 'pro' => true ],
+            [ 'label' => 'Alertas por correo',                         'free' => false, 'pro' => true ],
+            [ 'label' => 'Watchdog de cambios',                        'free' => false, 'pro' => true ],
+            [ 'label' => 'Hardening opcional',                         'free' => false, 'pro' => true ],
+            [ 'label' => 'Registro de auditor&iacute;a',               'free' => false, 'pro' => true ],
+            [ 'label' => 'Protecci&oacute;n continua',                 'free' => false, 'pro' => true ],
         ],
         'SOPORTE' => [
-            [ 'label' => 'Soporte prioritario',                                   'free' => false, 'pro' => true,  'elite' => true ],
+            [ 'label' => 'Soporte prioritario',                        'free' => false, 'pro' => true ],
         ],
     ];
     ?>
@@ -76,9 +64,9 @@ function peaa_render_pro(): void {
 
         <div class="peaa-section">
             <div class="peaa-section__header">
-                <h2><span class="dashicons dashicons-chart-bar"></span> Comparativa Free vs PRO, ELITE</h2>
+                <h2><span class="dashicons dashicons-chart-bar"></span> Comparativa Free vs PRO</h2>
                 <p class="peaa-section__desc">
-                    La versi&oacute;n gratuita incluye herramientas esenciales de auditor&iacute;a. La versi&oacute;n Pro agrega monitoreo proactivo, alertas por email y soporte prioritario.
+                    La versi&oacute;n gratuita incluye herramientas esenciales de auditor&iacute;a. PlusExpert Admin Audit PRO agrega monitorizaci&oacute;n continua, Sitio Protegido, alertas por correo y soporte prioritario.
                 </p>
             </div>
 
@@ -89,7 +77,6 @@ function peaa_render_pro(): void {
                             <th>Funci&oacute;n</th>
                             <th class="peaa-col-check peaa-comp-col-free">FREE</th>
                             <th class="peaa-col-check peaa-comp-col-pro">PRO</th>
-                            <th class="peaa-col-check peaa-comp-col-elite">ELITE</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -98,15 +85,12 @@ function peaa_render_pro(): void {
                         foreach ( $groups as $category => $features ) :
                         ?>
                         <tr class="peaa-comp-category">
-                            <td colspan="4"><?php echo esc_html( $category ); ?></td>
+                            <td colspan="3"><?php echo esc_html( $category ); ?></td>
                         </tr>
                         <?php foreach ( $features as $f ) : ?>
                         <tr>
                             <td class="peaa-comp-feature">
                                 <?php echo esc_html( $f['label'] ); ?>
-                                <?php if ( ! empty( $f['exclusive'] ) ) : ?>
-                                    <span class="peaa-comp-exclusive">EXCLUSIVO</span>
-                                <?php endif; ?>
                             </td>
                             <td class="peaa-col-check">
                                 <?php if ( $f['free'] ) : ?>
@@ -122,13 +106,6 @@ function peaa_render_pro(): void {
                                     <span style="color:#ccc;">&mdash;</span>
                                 <?php endif; ?>
                             </td>
-                            <td class="peaa-col-check">
-                                <?php if ( $f['elite'] ) : ?>
-                                    <span class="dashicons dashicons-yes-alt peaa-comp-elite-check"></span>
-                                <?php else : ?>
-                                    <span style="color:#ccc;">&mdash;</span>
-                                <?php endif; ?>
-                            </td>
                         </tr>
                         <?php endforeach; ?>
                         <?php endforeach; ?>
@@ -140,7 +117,7 @@ function peaa_render_pro(): void {
         <div class="peaa-upgrade-card">
             <div class="peaa-upgrade-card__content">
                 <h2>Lleva la seguridad de WordPress al siguiente nivel</h2>
-                <p>PlusExpert Admin Audit PRO incorpora monitorizaci&oacute;n, protecci&oacute;n activa y herramientas profesionales para ayudarte a detectar y responder a incidentes de seguridad desde un &uacute;nico lugar.</p>
+                <p>PlusExpert Admin Audit PRO incluye monitorizaci&oacute;n continua, Sitio Protegido, alertas por correo, Watchdog de cambios, hardening opcional y herramientas profesionales de auditor&iacute;a en un &uacute;nico panel.</p>
             </div>
             <div class="peaa-upgrade-card__action">
                 <a href="<?php echo esc_url( PEAA_PRO_URL ); ?>"
