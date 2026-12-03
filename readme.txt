@@ -2,7 +2,7 @@
 Contributors: plusexpert
 Tags: security, admin audit, suspicious admin, user monitoring, admin security
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.9.2
 License: GPLv2 or later
@@ -66,6 +66,8 @@ https://plusexpert.cl/admin-audit/
 5. Action history log
 
 == Changelog ==
+= 1.9.3 =
+*support WordPress 7.1
 = 1.9.2 =
 * Redesigned the PRO interface with a simplified workflow.
 * Introduced the new Hardening module as an independent section.
