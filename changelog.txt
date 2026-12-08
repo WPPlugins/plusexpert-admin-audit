@@ -1,0 +1,127 @@
+PlusExpert Admin Audit — Complete changelog
+===========================================
+
+== Changelog ==
+= 1.10.4 =
+* Restored the missing peaa_log_stats() helper used by the dashboard and action history pages; statistics exclude superseded records from active actions while retaining pending/partial records for review.
+* Labeled superseded history entries as replaced by a later action instead of displaying them as completed.
+
+= 1.10.3 =
+* Excluded superseded trust records from managed-user history reconstruction, including trust-to-delete and trust-to-block-to-revert transitions.
+* Kept users visible in pending scans until a privilege-removal transaction is confirmed; post-commit partial actions remain recorded as managed.
+* Hardened the autoload migration with persisted-value verification, cache invalidation and retry on incomplete migration.
+* Added a descriptive label for the legacy user-level 10 marker.
+* Improved visibility scanning of literal payloads, constant string concatenations, heredoc content and strict Base64-encoded payloads.
+* Prioritized drop-ins, must-use plugins and themes before regular plugins, and scanned non-vendor PHP files before vendor directories within each component.
+* Documented that visibility scanning is heuristic and cannot prove the absence of obfuscated or dynamically generated behavior.
+
+= 1.10.2 =
+* Reordered account blocking so privilege removal must commit successfully before password, application-password or session revocation is attempted.
+* Verified the generated password after WordPress stores it; post-commit revocation failures remain explicitly partial.
+* Cached transactional-engine support checks per request.
+* Made persistent-state migration respect reversed/superseded history, skip deleted users, and avoid reviving trust markers from legacy options.
+* Made trust supersession occur only after the replacement remediation succeeds; reverted remediations do not revive a superseded trust entry.
+* Made multisite degrade/block controls unavailable and show an explicit network-scope limitation.
+
+= 1.10.1 =
+* Fixed the scan completion notice so database errors cannot be reported as a clean scan.
+* Allowed safe retries of the same pending/partial block or downgrade operation while preserving its original snapshot; trusted status can be superseded by an explicit remediation action.
+* Replaced the option-based log mutex with an INSERT IGNORE compare-and-delete lock using the unique option_name index.
+* Made user privilege metadata replacement and clearing transactional on supported transactional database engines; operations fail closed when transactions are unavailable.
+* Hardened hook scanning when ext-tokenizer is unavailable and added heuristic inspection of PHP string payloads; authentication-related hooks are labelled as requiring contextual review.
+* Removed list_users as a standalone sensitive-capability signal and treated user_level >= 10 without granted capabilities as a legacy informational marker, not proof of effective privilege.
+* Added an upgrade migration to disable autoload for the action log on existing installations.
+* Multisite safety: block/downgrade actions are explicitly disabled on multisite until network-wide privilege snapshots and remediation are implemented.
+
+
+= 1.10.0 =
+* Expanded direct database detection for administrator roles, sensitive capabilities and user_level 10 or higher.
+* Replaced user-list capability scanning with direct SQL inspection.
+* Added action-specific capability checks and target validation for remediation endpoints.
+* Improved blocking by revoking site capabilities, application passwords, sessions and login credentials.
+* Added security snapshots for reversible actions and removed unsafe administrator-role fallback during restoration.
+* Improved action history handling and PHP 8 compatibility.
+
+= 1.9.2 =
+* Redesigned the PRO interface with a simplified workflow.
+* Introduced the new Hardening module as an independent section.
+* Simplified the product navigation and improved overall UX.
+* Removed the previous Elite edition references.
+* Updated the Free vs PRO comparison page.
+* Improved protected site status presentation.
+* Improved monitoring dashboard organization.
+* Added optional Hardening configuration (disabled by default).
+* Improved incident integration with protected site monitoring.
+* Various UI, stability and usability improvements.
+
+= 1.9.1 =
+* Updated official product page URL.
+* Improved links to the new PlusExpert Admin Audit landing page.
+
+= 1.9.0 =
+* Improved the feature comparison screen with categorized sections.
+* Added FREE, PRO and ELITE edition comparison.
+* Improved visual hierarchy for comparison categories.
+* Updated edition icons with dedicated branding colors.
+* Updated the comparison call-to-action to "Upgrade to PRO".
+* Added direct link to the official PlusExpert Admin Audit product page.
+* Refined comparison messaging to better reflect the current product lineup.
+* Various UI consistency improvements and visual polish.
+
+= 1.8.6 =
+* Mantenimiento y preparaci&oacute;n para publicaci&oacute;n.
+* Renombrado "Pro" a "Comparativa" en la interfaz del plugin gratuito.
+* Mejoras de consistencia en etiquetas y navegaci&oacute;n.
+* Sin cambios funcionales en auditor&iacute;a ni registros.
+
+= 1.8.5 =
+* Improved admin menu naming.
+* Dashboard, History and Pro navigation.
+
+= 1.8.4 =
+* Arreglo menores
+
+= 1.8.3 =
+* Integración completa con el ecosistema PlusExpert.
+* Menú lateral simplificado a una única entrada Admin Audit.
+* Nueva navegación interna mediante pestañas.
+* Añadida pestaña "Escanear" para acceso directo al dashboard principal.
+* Mejorada la navegación entre Escanear, Historial y Pro.
+* Eliminados elementos redundantes del menú administrativo.
+* Mejoras generales de organización y experiencia de usuario.
+
+= 1.8.1 =
+* Fix updates.
+
+= 1.8.0 =
+* Introduced PlusExpert ecosystem menu structure.
+* Admin Audit now integrates under the PlusExpert root menu.
+* Improved navigation and branding consistency.
+* Foundation prepared for future PlusExpert ecosystem plugins.
+* No changes to audit functionality.
+
+= 1.7.1 =
+* Corrección: eliminado submenú redundante "PlusExpert".
+* Mejora UX: Historial y Pro aparecen anidados visualmente bajo Admin Audit.
+* Renombrado "PlusExpert Pro" a "Pro".
+* Sin cambios funcionales en auditoría ni registros.
+
+= 1.7.0 =
+* Nuevo menú raíz PlusExpert.
+* Admin Audit ahora forma parte del ecosistema PlusExpert.
+* Preparación para integración futura con otros plugins PlusExpert.
+* Sin cambios funcionales en auditoría ni registros.
+
+= 1.6.15 =
+* WordPress.org compliance: removed all license/trialware functionality
+* Replaced the locked Pro UI with a simple informational Pro page.
+* Removed license server communication and activation
+* Cleaned up unused PRO CSS and UI references
+* Updated documentation and tags for WordPress.org guidelines
+
+= 1.6.8 =
+* Initial public release on WordPress.org
+* Administrator visibility improvements
+* Suspicious admin detection
+* Admin audit tools
+* UI and monitoring improvements

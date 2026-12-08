@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Render principal de la página.
  */
 function peaa_render_dashboard(): void {
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! peaa_current_user_can_audit() ) {
         wp_die( 'No tienes permisos para ver esta página.' );
     }
 
@@ -134,12 +134,16 @@ function peaa_render_results( array $data, array $vis_data ): void {
     } ) );
 
     $banner_class = 'peaa-status-banner--ok';
-    $banner_title = 'No se detectaron administradores sospechosos';
+    $banner_title = 'No se detectaron cuentas con privilegios sospechosos';
     $banner_desc  = 'El escaneo terminó correctamente y, por ahora, no se observan privilegios administrativos anómalos.';
 
-    if ( $pending > 0 ) {
+    if ( ! empty( $data['summary']['database_error'] ) ) {
+        $banner_class = 'peaa-status-banner--warn';
+        $banner_title = 'Escaneo incompleto: no se pudo consultar la base de datos';
+        $banner_desc  = 'No se pueden confirmar los resultados. Revisa el registro de errores de WordPress o la base de datos antes de tomar decisiones.';
+    } elseif ( $pending > 0 ) {
         $banner_class = 'peaa-status-banner--danger';
-        $banner_title = 'Hay administradores o privilegios que requieren revisión';
+        $banner_title = 'Hay cuentas o privilegios que requieren revisión';
         $banner_desc  = 'Se encontraron cuentas o capacidades con indicadores de riesgo. Revisa el detalle y aplica una acción si corresponde.';
     } elseif ( $suspicious > 0 || $hidden > 0 || $data['admin_default'] ) {
         $banner_class = 'peaa-status-banner--warn';
@@ -148,11 +152,18 @@ function peaa_render_results( array $data, array $vis_data ): void {
     }
     ?>
 
-    <?php // ── Aviso de escaneo truncado ─────────────────────────────────────── ?>
+    <?php // ── Aviso de error de base de datos ───────────────────────────────── ?>
+    <?php if ( ! empty( $data['summary']['database_error'] ) ) : ?>
+        <div class="notice notice-error peaa-notice-inline" style="margin:12px 0;padding:10px 14px;">
+            <strong>Auditoría incompleta:</strong> la consulta directa de privilegios no pudo completarse. No interpretes este resultado como un escaneo limpio.
+        </div>
+    <?php endif; ?>
+
+    <?php // ── Aviso de escaneo truncado (compatibilidad legacy) ─────────────── ?>
     <?php if ( ( $data['summary']['notes'] ?? '' ) === 'limit_reached' ) : ?>
         <div class="notice notice-warning peaa-notice-inline" style="margin:12px 0;padding:10px 14px;border-left-color:#dba617;">
             <span class="dashicons dashicons-warning" style="color:#dba617;vertical-align:middle;margin-right:6px;"></span>
-            <strong>Escaneo truncado:</strong> se encontraron más administradores de los que muestra este panel. El análisis está limitado a los primeros 100 resultados. Pueden existir cuentas con privilegios que no aparecen aquí. Revisa manualmente desde <a href="<?php echo esc_url( admin_url( 'users.php?role=administrator' ) ); ?>">Usuarios → Administradores</a>.
+            <strong>Escaneo limitado:</strong> se encontraron más cuentas con privilegios de las que muestra este panel. El análisis anterior alcanzó su límite de resultados. Pueden existir más cuentas con privilegios que deben revisarse. Revisa manualmente desde <a href="<?php echo esc_url( admin_url( 'users.php?role=administrator' ) ); ?>">Usuarios → Administradores</a>.
         </div>
     <?php endif; ?>
 
@@ -175,7 +186,7 @@ function peaa_render_results( array $data, array $vis_data ): void {
             </div>
             <div>
                 <div class="peaa-card__val"><?php echo esc_html( $total ); ?></div>
-                <div class="peaa-card__label">Admins en base de datos</div>
+                <div class="peaa-card__label">Cuentas con privilegios</div>
             </div>
         </div>
 
@@ -234,16 +245,16 @@ function peaa_render_results( array $data, array $vis_data ): void {
     <?php // ── Tabla principal ───────────────────────────────────────────────── ?>
     <div class="peaa-section">
         <div class="peaa-section__header">
-            <h2><span class="dashicons dashicons-database"></span> Administradores detectados actualmente</h2>
+            <h2><span class="dashicons dashicons-database"></span> Cuentas con privilegios elevados detectadas</h2>
             <p class="peaa-section__desc">
-                Listado de cuentas con privilegios administrativos activos detectados durante el análisis.
+                Listado de cuentas con roles administrativos, capacidades sensibles o nivel de usuario elevado detectados directamente en la base de datos.
             </p>
         </div>
 
         <?php if ( empty( $data['admins_detected'] ) ) : ?>
             <div class="peaa-empty">
                 <span class="dashicons dashicons-yes-alt"></span>
-                No se detectaron administradores en la base de datos.
+                No se detectaron cuentas con privilegios elevados en la base de datos.
             </div>
         <?php else : ?>
         <div class="peaa-table-wrap">
@@ -263,6 +274,7 @@ function peaa_render_results( array $data, array $vis_data ): void {
                     $uid         = (int) $admin['id'];
                     $is_current  = ( get_current_user_id() === $uid );
                     $is_original = ( $uid === 1 );
+                    $is_network_super = is_multisite() && is_super_admin( $uid );
                     $is_trusted  = peaa_is_trusted( $uid );
                     $active_act  = peaa_get_active_action( $uid );
                     $is_managed  = in_array( $uid, $data['managed_ids'], true );
@@ -273,7 +285,7 @@ function peaa_render_results( array $data, array $vis_data ): void {
                     }
 
                     $row_class = '';
-                    if ( $is_current || $is_original ) {
+                    if ( $is_current || $is_original || $is_network_super ) {
                         $row_class = 'peaa-row--protected';
                     } elseif ( $suspicious_entry && ! $is_managed ) {
                         $row_class = 'peaa-row--suspicious';
@@ -301,6 +313,8 @@ function peaa_render_results( array $data, array $vis_data ): void {
                                         <span class="peaa-badge peaa-badge--info">Tu cuenta</span>
                                     <?php elseif ( $is_original ) : ?>
                                         <span class="peaa-badge peaa-badge--info">Cuenta administrativa original</span>
+                                    <?php elseif ( $is_network_super ) : ?>
+                                        <span class="peaa-badge peaa-badge--info">Superadministrador de red</span>
                                     <?php endif; ?>
                                     <?php if ( $is_trusted && ! $is_original && ! $is_current ) : ?>
                                         <span class="peaa-badge peaa-badge--ok">Confiable</span>
@@ -321,9 +335,9 @@ function peaa_render_results( array $data, array $vis_data ): void {
                     <td class="col-reg">
                         <?php
                         $ts       = strtotime( $admin['registered'] );
-                        $days_ago = floor( ( time() - $ts ) / DAY_IN_SECONDS );
-                        echo esc_html( date_i18n( 'd/m/Y', $ts ) );
-                        if ( $days_ago < 30 ) {
+                        $days_ago = $ts ? (int) floor( ( time() - $ts ) / DAY_IN_SECONDS ) : null;
+                        echo esc_html( $ts ? date_i18n( 'd/m/Y', $ts ) : '—' );
+                        if ( $days_ago !== null && $days_ago >= 0 && $days_ago < 30 ) {
                             echo ' <span class="peaa-badge peaa-badge--warn">hace ' . esc_html( $days_ago ) . 'd</span>';
                         }
                         ?>
@@ -335,6 +349,9 @@ function peaa_render_results( array $data, array $vis_data ): void {
                             <div class="peaa-reasons">
                                 <?php foreach ( $suspicious_entry['reasons'] as $r ) : ?>
                                     <span class="peaa-reason"><?php echo esc_html( peaa_reason_label( $r ) ); ?></span>
+                                <?php endforeach; ?>
+                                <?php foreach ( (array) ( $suspicious_entry['sensitive_caps'] ?? [] ) as $capability ) : ?>
+                                    <span class="peaa-reason"><code><?php echo esc_html( $capability ); ?></code></span>
                                 <?php endforeach; ?>
                             </div>
                         <?php elseif ( $is_managed ) : ?>
@@ -351,31 +368,39 @@ function peaa_render_results( array $data, array $vis_data ): void {
                                     <?php foreach ( $suspicious_entry['reasons'] as $r ) : ?>
                                         <span class="peaa-reason peaa-reason--dim"><?php echo esc_html( peaa_reason_label( $r ) ); ?></span>
                                     <?php endforeach; ?>
+                                    <?php foreach ( (array) ( $suspicious_entry['sensitive_caps'] ?? [] ) as $capability ) : ?>
+                                        <span class="peaa-reason peaa-reason--dim"><code><?php echo esc_html( $capability ); ?></code></span>
+                                    <?php endforeach; ?>
                                 </div>
                             <?php endif; ?>
-                        <?php elseif ( $is_current || $is_original ) : ?>
-                            <span class="peaa-badge peaa-badge--info"><span class="dashicons dashicons-shield"></span> <?php echo $is_current ? 'Tu sesión' : 'Admin original'; ?></span>
+                        <?php elseif ( $is_current || $is_original || $is_network_super ) : ?>
+                            <span class="peaa-badge peaa-badge--info"><span class="dashicons dashicons-shield"></span> <?php echo $is_current ? 'Tu sesión' : ( $is_network_super ? 'Superadministrador de red' : 'Admin original' ); ?></span>
                         <?php else : ?>
                             <span class="peaa-badge peaa-badge--ok"><span class="dashicons dashicons-yes-alt"></span> Sin indicadores</span>
                         <?php endif; ?>
                     </td>
 
                     <td class="col-act peaa-actions">
-                        <?php if ( ! $is_current && ! $is_original ) : ?>
+                        <?php if ( ! $is_current && ! $is_original && ! $is_network_super ) : ?>
                             <?php if ( $active_act ) : ?>
-                                <button class="peaa-btn peaa-btn--revert button"
-                                    data-uid="<?php echo esc_attr( $uid ); ?>" data-action="revert"
-                                    data-login="<?php echo esc_attr( $admin['login'] ); ?>">
-                                    <span class="dashicons dashicons-undo"></span> Revertir
-                                </button>
+                                <?php if ( peaa_can_run_action( $uid, 'revert' ) ) : ?>
+                                    <button class="peaa-btn peaa-btn--revert button"
+                                        data-uid="<?php echo esc_attr( $uid ); ?>" data-action="revert"
+                                        data-login="<?php echo esc_attr( $admin['login'] ); ?>">
+                                        <span class="dashicons dashicons-undo"></span> Revertir
+                                    </button>
+                                <?php else : ?>
+                                    <span class="peaa-no-action">Sin permiso para revertir</span>
+                                <?php endif; ?>
                             <?php else : ?>
-                                <?php if ( ! $is_trusted ) : ?>
+                                <?php if ( ! $is_trusted && peaa_can_run_action( $uid, 'trust' ) ) : ?>
                                 <button class="peaa-btn peaa-btn--trust button"
                                     data-uid="<?php echo esc_attr( $uid ); ?>" data-action="trust"
                                     data-login="<?php echo esc_attr( $admin['login'] ); ?>">
                                     <span class="dashicons dashicons-yes"></span> Confiable
                                 </button>
                                 <?php endif; ?>
+                                <?php if ( peaa_can_run_action( $uid, 'degrade' ) ) : ?>
                                 <button class="peaa-btn peaa-btn--degrade button"
                                     data-uid="<?php echo esc_attr( $uid ); ?>" data-action="degrade"
                                     data-login="<?php echo esc_attr( $admin['login'] ); ?>">
@@ -386,11 +411,19 @@ function peaa_render_results( array $data, array $vis_data ): void {
                                     data-login="<?php echo esc_attr( $admin['login'] ); ?>">
                                     <span class="dashicons dashicons-lock"></span> Bloquear
                                 </button>
+                                <?php endif; ?>
+                                <?php if ( peaa_can_run_action( $uid, 'delete' ) ) : ?>
                                 <button class="peaa-btn peaa-btn--delete button"
                                     data-uid="<?php echo esc_attr( $uid ); ?>" data-action="delete"
                                     data-login="<?php echo esc_attr( $admin['login'] ); ?>">
                                     <span class="dashicons dashicons-trash"></span> Eliminar
                                 </button>
+                                <?php endif; ?>
+                                <?php if ( is_multisite() ) : ?>
+                                    <span class="peaa-no-action">Degradar y bloquear están deshabilitados en multisitio: esta versión solo gestiona privilegios del sitio actual y no puede garantizar la retirada de privilegios en toda la red.</span>
+                                <?php elseif ( ! peaa_can_run_action( $uid, 'trust' ) && ! peaa_can_run_action( $uid, 'degrade' ) && ! peaa_can_run_action( $uid, 'delete' ) ) : ?>
+                                    <span class="peaa-no-action">Sin permisos de gestión</span>
+                                <?php endif; ?>
                             <?php endif; ?>
                         <?php else : ?>
                             <span class="peaa-no-action">—</span>
@@ -411,7 +444,7 @@ function peaa_render_results( array $data, array $vis_data ): void {
     <div class="peaa-section peaa-section--managed">
         <div class="peaa-section__header">
             <h2><span class="dashicons dashicons-backup"></span> Usuarios gestionados</h2>
-            <p class="peaa-section__desc">Usuarios sobre los que ya aplicaste una acción y que ya no aparecen en la lista principal de administradores. Se mantienen visibles por trazabilidad y para poder revertir cambios si fue necesario.</p>
+            <p class="peaa-section__desc">Usuarios sobre los que ya aplicaste una acción y que ya no aparecen en la lista principal de privilegios elevados. Se mantienen visibles por trazabilidad y para poder revertir cambios si fue necesario.</p>
         </div>
         <div class="peaa-table-wrap">
             <table class="peaa-table wp-list-table widefat fixed striped">
@@ -515,6 +548,12 @@ function peaa_render_results( array $data, array $vis_data ): void {
             </table>
         </div>
     </div>
+    <?php endif; ?>
+
+    <?php if ( ! empty( $GLOBALS['peaa_visibility_scan_limited'] ) ) : ?>
+        <div class="notice notice-warning peaa-notice-inline" style="margin:12px 0;padding:10px 14px;">
+            <strong>Escaneo de código parcial:</strong> se alcanzó un límite de tiempo, archivos o tamaño. Revisa manualmente los componentes no analizados; la ausencia de coincidencias no garantiza que no existan hooks de ocultación.
+        </div>
     <?php endif; ?>
 
     <?php // ── Footer de contacto ────────────────────────────────────────────── ?>

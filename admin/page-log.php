@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function peaa_render_log(): void {
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! peaa_current_user_can_audit() ) {
         wp_die( 'No tienes permisos para ver esta página.' );
     }
 
@@ -94,6 +94,7 @@ function peaa_render_log(): void {
                         <?php foreach ( $log as $entry ) :
                             $action_class = peaa_action_class( $entry['action'] ?? '' );
                             $is_reversed  = ! empty( $entry['reversed'] );
+                            $entry_status = $entry['status'] ?? '';
                         ?>
                         <tr class="<?php echo $is_reversed ? 'peaa-row--reverted' : ''; ?>">
                             <td class="peaa-text-dim"><?php echo esc_html( $entry['date'] ?? '—' ); ?></td>
@@ -115,6 +116,14 @@ function peaa_render_log(): void {
                                         <span class="peaa-text-dim">(<?php echo esc_html( $entry['reversed_date'] ); ?>)</span>
                                         <?php endif; ?>
                                     </span>
+                                <?php elseif ( ! empty( $entry['superseded'] ) ) : ?>
+                                    <span class="peaa-badge peaa-badge--info">Reemplazado por una acción posterior</span>
+                                <?php elseif ( $entry_status === 'partial' ) : ?>
+                                    <span class="peaa-badge peaa-badge--danger">Parcial: requiere revisión</span>
+                                <?php elseif ( $entry_status === 'pending' ) : ?>
+                                    <span class="peaa-badge peaa-badge--warn">Pendiente</span>
+                                <?php elseif ( $entry_status === 'completed' ) : ?>
+                                    <span class="peaa-badge peaa-badge--ok">Completado</span>
                                 <?php else : ?>
                                     <span class="peaa-badge peaa-badge--warn">Activo</span>
                                 <?php endif; ?>

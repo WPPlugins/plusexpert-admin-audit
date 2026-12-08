@@ -1,18 +1,20 @@
 === PlusExpert Admin Audit ===
 Contributors: plusexpert
-Tags: security, admin audit, suspicious admin, user monitoring, admin security
+Tags: security, user-management, audit-log, user-roles, access-control
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.2
+Stable tag: 1.10.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
+Audit WordPress administrator accounts, elevated capabilities, and suspicious access.
+
 == Description ==
 
-Lightweight administrator visibility and suspicious admin monitoring for WordPress.
+Audit WordPress administrator accounts, elevated capabilities, and suspicious access.
 
-PlusExpert Admin Audit improves visibility over sensitive administrator activity in WordPress.
+PlusExpert Admin Audit inspects administrator roles, directly assigned capabilities, elevated custom roles and legacy user levels to help identify unexpected privileged access.
 
 The plugin helps website owners detect suspicious administrator accounts, review sensitive access changes, and monitor important admin-related events.
 
@@ -20,9 +22,12 @@ Designed for lightweight monitoring without turning WordPress into a heavy secur
 
 == Main Features ==
 
-* Detect newly created administrator accounts
-* Identify potentially suspicious administrator patterns
-* Review sensitive admin-related activity
+* Detect administrator roles and directly assigned sensitive capabilities
+* Identify custom roles that grant administrative privileges
+* Detect legacy user_level values of 10 or higher
+* Review suspicious administrator patterns and hidden privilege assignments
+* Revoke site roles, application passwords and active sessions during account blocking
+* Keep reversible action snapshots in the audit history
 * Lightweight and easy to use
 * Simple and clean dashboard
 * Designed using real-world hacked site scenarios
@@ -49,7 +54,23 @@ No. The goal is lightweight admin auditing and suspicious administrator detectio
 
 = Does the free version work on its own? =
 
-Yes. The plugin is fully functional and provides admin scanning, suspicious admin detection, hidden admin detection, and admin repair tools.
+Yes. The plugin provides database-based privilege scanning, suspicious account detection, visibility checks and user remediation tools.
+
+= Does the scan detect every backdoor or malware infection? =
+
+No. The plugin audits stored privileges and searches selected active code locations for sensitive hook registrations. It is a diagnostic tool, not a complete malware scanner or a guarantee that a site is clean.
+
+= Can blocking be reversed? =
+
+The plugin stores a snapshot of the site's original role capabilities and user level before blocking or degrading an account. Reversal restores those privileges, but it does not restore an old password, application passwords or previous login sessions.
+
+== Advanced Configuration ==
+
+The visibility scan uses safe resource limits by default. Administrators can optionally define these constants in `wp-config.php`:
+
+* `PEAA_VISIBILITY_MAX_SECONDS` — maximum scan duration in seconds (default: 10).
+* `PEAA_VISIBILITY_MAX_FILES` — maximum PHP files per component (default: 500).
+* `PEAA_VISIBILITY_MAX_FILE_SIZE` — maximum file size in bytes (default: 1048576).
 
 == Support ==
 
@@ -65,115 +86,23 @@ https://plusexpert.cl/admin-audit/
 4. Admin monitoring interface
 5. Action history log
 
+== Privacy ==
+
+The plugin performs its core administrator auditing and remediation locally within the WordPress installation. Its core scanning and remediation features do not require an external account or remote security service.
+
+== Data and Uninstallation ==
+
+By default, uninstalling the plugin preserves its audit history and related user metadata. To delete the plugin's stored data when uninstalling, define the following constant as true in wp-config.php before uninstalling:
+
+`define( 'PEAA_DELETE_DATA_ON_UNINSTALL', true );`
+
 == Changelog ==
-= 1.9.3 =
-*support WordPress 7.1
-= 1.9.2 =
-* Redesigned the PRO interface with a simplified workflow.
-* Introduced the new Hardening module as an independent section.
-* Simplified the product navigation and improved overall UX.
-* Removed the previous Elite edition references.
-* Updated the Free vs PRO comparison page.
-* Improved protected site status presentation.
-* Improved monitoring dashboard organization.
-* Added optional Hardening configuration (disabled by default).
-* Improved incident integration with protected site monitoring.
-* Various UI, stability and usability improvements.
 
-= 1.9.1 =
-* Updated official product page URL.
-* Improved links to the new PlusExpert Admin Audit landing page.
-
-= 1.9.0 =
-* Improved the feature comparison screen with categorized sections.
-* Added FREE, PRO and ELITE edition comparison.
-* Improved visual hierarchy for comparison categories.
-* Updated edition icons with dedicated branding colors.
-* Updated the comparison call-to-action to "Upgrade to PRO".
-* Added direct link to the official PlusExpert Admin Audit product page.
-* Refined comparison messaging to better reflect the current product lineup.
-* Various UI consistency improvements and visual polish.
-
-= 1.8.6 =
-* Mantenimiento y preparaci&oacute;n para publicaci&oacute;n.
-* Renombrado "Pro" a "Comparativa" en la interfaz del plugin gratuito.
-* Mejoras de consistencia en etiquetas y navegaci&oacute;n.
-* Sin cambios funcionales en auditor&iacute;a ni registros.
-
-= 1.8.5 =
-* Improved admin menu naming.
-* Dashboard, History and Pro navigation.
-
-= 1.8.4 =
-* Arreglo menores
-
-= 1.8.3 =
-* Integración completa con el ecosistema PlusExpert.
-* Menú lateral simplificado a una única entrada Admin Audit.
-* Nueva navegación interna mediante pestañas.
-* Añadida pestaña "Escanear" para acceso directo al dashboard principal.
-* Mejorada la navegación entre Escanear, Historial y Pro.
-* Eliminados elementos redundantes del menú administrativo.
-* Mejoras generales de organización y experiencia de usuario.
-
-= 1.8.1 =
-* Fix updates.
-
-= 1.8.0 =
-* Introduced PlusExpert ecosystem menu structure.
-* Admin Audit now integrates under the PlusExpert root menu.
-* Improved navigation and branding consistency.
-* Foundation prepared for future PlusExpert ecosystem plugins.
-* No changes to audit functionality.
-
-= 1.7.1 =
-* Corrección: eliminado submenú redundante "PlusExpert".
-* Mejora UX: Historial y Pro aparecen anidados visualmente bajo Admin Audit.
-* Renombrado "PlusExpert Pro" a "Pro".
-* Sin cambios funcionales en auditoría ni registros.
-
-= 1.7.0 =
-* Nuevo menú raíz PlusExpert.
-* Admin Audit ahora forma parte del ecosistema PlusExpert.
-* Preparación para integración futura con otros plugins PlusExpert.
-* Sin cambios funcionales en auditoría ni registros.
-
-= 1.6.15 =
-* WordPress.org compliance: removed all license/trialware functionality
-* Replaced the locked Pro UI with a simple informational Pro page.
-* Removed license server communication and activation
-* Cleaned up unused PRO CSS and UI references
-* Updated documentation and tags for WordPress.org guidelines
-
-= 1.6.8 =
-* Initial public release on WordPress.org
-* Administrator visibility improvements
-* Suspicious admin detection
-* Admin audit tools
-* UI and monitoring improvements
+= 1.10.4 =
+* Restored the peaa_log_stats() helper used by the dashboard and action history pages.
+* Corrected active-action statistics and clarified superseded history entries.
 
 == Upgrade Notice ==
 
-= 1.9.2 =
-Redesigned PRO interface, new Hardening module, improved monitoring dashboard, and removal of Elite edition references. No functional changes to the audit engine.
-
-= 1.9.0 =
-New categorized comparison screen with FREE, PRO and ELITE editions. Improved visual hierarchy and branding. No functional changes to the audit engine.
-
-= 1.8.6 =
-Mantenimiento e interfaz renombrada para mejor claridad. Sin cambios funcionales.
-
-= 1.8.3 =
-Nueva navegación simplificada e integración con el ecosistema PlusExpert. Mejor acceso a Escanear, Historial y Pro.
-
-= 1.8.0 =
-PlusExpert ecosystem release. Admin Audit now lives under a shared PlusExpert root menu. Foundation for future plugins. No functional changes.
-
-= 1.7.1 =
-Ajuste de UX: eliminado submenú redundante, menús anidados visualmente, Pro renombrado. Sin cambios funcionales.
-
-= 1.7.0 =
-Reorganización del menú: Admin Audit ahora es parte del menú raíz PlusExpert. Sin cambios en funcionalidad.
-
-= 1.6.15 =
-WordPress.org compliance release. All license gated features removed. Free plugin fully standalone.
+= 1.10.4 =
+Improves action-history statistics and clarifies superseded records. Back up your site before applying account-remediation actions, and test security changes on a staging site first.

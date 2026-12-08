@@ -32,6 +32,57 @@ function peaa_get_log( int $limit = 0 ): array {
 }
 
 /**
+ * Obtener estadísticas del historial para el dashboard y la página de historial.
+ *
+ * `total` incluye todas las entradas válidas, incluidas las revertidas y
+ * reemplazadas. `active` excluye ambas; `reversed` cuenta las revertidas.
+ * Las entradas pending/partial siguen siendo activas a efectos históricos:
+ * requieren revisión y no deben desaparecer de las estadísticas.
+ *
+ * @return array{total:int,active:int,reversed:int}
+ */
+function peaa_log_stats(): array {
+    $log = get_option( 'peaa_action_log', [] );
+
+    if ( ! is_array( $log ) ) {
+        return [
+            'total'    => 0,
+            'active'   => 0,
+            'reversed' => 0,
+        ];
+    }
+
+    $total    = 0;
+    $active   = 0;
+    $reversed = 0;
+
+    foreach ( $log as $entry ) {
+        if ( ! is_array( $entry ) ) {
+            continue;
+        }
+
+        $total++;
+
+        if ( ! empty( $entry['reversed'] ) ) {
+            $reversed++;
+            continue;
+        }
+
+        if ( ! empty( $entry['superseded'] ) ) {
+            continue;
+        }
+
+        $active++;
+    }
+
+    return [
+        'total'    => $total,
+        'active'   => $active,
+        'reversed' => $reversed,
+    ];
+}
+
+/**
  * Etiquetas legibles para cada acción en el log.
  *
  * @param string $action
@@ -72,115 +123,127 @@ function peaa_action_class( string $action ): string {
  * @return array[]
  */
 function peaa_get_managed_users(): array {
-    $items = [];
+	$items = [];
 
-    foreach ( peaa_get_managed_user_ids() as $uid ) {
-        $state = peaa_get_managed_state( $uid );
-        if ( ! $state ) {
-            continue;
-        }
+	foreach ( peaa_get_managed_user_ids() as $uid ) {
+		$state  = peaa_get_managed_state( $uid );
+		$active = peaa_get_latest_active_log_entry( (int) $uid );
+		$record = $active ? $active['entry'] : $state;
 
-        $user = get_userdata( $uid );
-        $action = $state['action'] ?? '';
+		if ( ! $record ) {
+			continue;
+		}
 
-        $items[ $uid ] = [
-            'user_id'        => $uid,
-            'login'          => $user ? $user->user_login : 'Usuario no disponible',
-            'email'          => $user ? $user->user_email : '—',
-            'registered'     => $user ? $user->user_registered : '',
-            'roles'          => $user ? (array) $user->roles : [],
-            'exists'         => (bool) $user,
-            'action'         => $action,
-            'action_label'   => peaa_action_label( $action ),
-            'action_class'   => peaa_action_class( $action ),
-            'action_date'    => $state['date'] ?? '',
-            'executor'       => $state['executor'] ?? '—',
-            'revertible'     => (bool) $user && $action !== 'delete',
-        ];
-    }
+		$user   = get_userdata( $uid );
+		$action = $record['action'] ?? '';
 
-    if ( ! empty( $items ) ) {
-        usort( $items, static function ( array $a, array $b ): int {
-            return strcmp( (string) $b['action_date'], (string) $a['action_date'] );
-        } );
-        return array_values( $items );
-    }
+		$items[ $uid ] = [
+			'user_id'      => $uid,
+			'login'        => $user ? $user->user_login : 'Usuario no disponible',
+			'email'        => $user ? $user->user_email : '—',
+			'registered'   => $user ? $user->user_registered : '',
+			'roles'        => $user ? (array) $user->roles : [],
+			'exists'       => (bool) $user,
+			'action'       => $action,
+			'action_label' => peaa_action_label( $action ),
+			'action_class' => peaa_action_class( $action ),
+			'action_date'  => $record['date'] ?? '',
+			'executor'     => $record['executor'] ?? '—',
+			'revertible'   => (bool) $user && $action !== 'delete' && peaa_can_run_action( (int) $uid, 'revert' ),
+		];
+	}
 
-    // Fallback legacy: reconstruir desde el log si aún no existe metadata persistente.
-    $log = get_option( 'peaa_action_log', [] );
-    if ( ! is_array( $log ) ) {
-        return [];
-    }
+	// Reconstruir también desde el historial si faltan metadatos persistentes.
+	$log = get_option( 'peaa_action_log', [] );
 
-    foreach ( array_reverse( $log ) as $entry ) {
-        if ( empty( $entry['user_id'] ) || ! empty( $entry['reversed'] ) ) {
-            continue;
-        }
+	if ( is_array( $log ) ) {
+		foreach ( array_reverse( $log ) as $entry ) {
+			if (
+				! is_array( $entry ) ||
+				empty( $entry['user_id'] ) ||
+				! empty( $entry['reversed'] ) ||
+				! empty( $entry['superseded'] ) ||
+				! in_array( ( $entry['action'] ?? '' ), [ 'trust', 'degrade', 'block' ], true )
+			) {
+				continue;
+			}
 
-        $uid = (int) $entry['user_id'];
-        if ( isset( $items[ $uid ] ) ) {
-            continue;
-        }
+			$uid = (int) $entry['user_id'];
+			$latest = peaa_get_latest_active_log_entry( $uid );
+			if ( $latest ) {
+				$latest_entry = $latest['entry'];
+				if ( in_array( ( $latest_entry['action'] ?? '' ), [ 'degrade', 'block' ], true ) && in_array( ( $latest_entry['status'] ?? '' ), [ 'pending', 'partial' ], true ) && ! peaa_log_entry_privileges_committed( $latest_entry ) ) {
+					continue;
+				}
+			}
 
-        $user = get_userdata( $uid );
-        $action = $entry['action'] ?? '';
-        $items[ $uid ] = [
-            'user_id'        => $uid,
-            'login'          => $entry['user_login'] ?? ( $user ? $user->user_login : 'Usuario no disponible' ),
-            'email'          => $user ? $user->user_email : '—',
-            'registered'     => $user ? $user->user_registered : '',
-            'roles'          => $user ? (array) $user->roles : [],
-            'exists'         => (bool) $user,
-            'action'         => $action,
-            'action_label'   => peaa_action_label( $action ),
-            'action_class'   => peaa_action_class( $action ),
-            'action_date'    => $entry['date'] ?? '',
-            'executor'       => $entry['executor'] ?? '—',
-            'revertible'     => (bool) $user && $action !== 'delete',
-        ];
-    }
+			if ( isset( $items[ $uid ] ) ) {
+				continue;
+			}
 
-    return array_values( $items );
+			$user   = get_userdata( $uid );
+			$action = $entry['action'];
+
+			$items[ $uid ] = [
+				'user_id'      => $uid,
+				'login'        => $entry['user_login'] ?? ( $user ? $user->user_login : 'Usuario no disponible' ),
+				'email'        => $user ? $user->user_email : '—',
+				'registered'   => $user ? $user->user_registered : '',
+				'roles'        => $user ? (array) $user->roles : [],
+				'exists'       => (bool) $user,
+				'action'       => $action,
+				'action_label' => peaa_action_label( $action ),
+				'action_class' => peaa_action_class( $action ),
+				'action_date'  => $entry['date'] ?? '',
+				'executor'     => $entry['executor'] ?? '—',
+				'revertible'   => (bool) $user && peaa_can_run_action( (int) $uid, 'revert' ),
+			];
+		}
+	}
+
+	if ( ! empty( $items ) ) {
+		usort( $items, static function ( array $a, array $b ): int {
+			return strcmp( (string) $b['action_date'], (string) $a['action_date'] );
+		} );
+	}
+
+	return array_values( $items );
 }
-
 /**
- * Limpiar el log (máximo 100 entradas para no inflar wp_options).
+ * Limpiar el historial conservando acciones activas y hasta 500 entradas totales cuando sea posible.
  * Se llama automáticamente después de cada escritura.
  */
 function peaa_trim_log(): void {
-    $log = get_option( 'peaa_action_log', [] );
-    if ( count( $log ) > 100 ) {
-        $log = array_slice( $log, -100 );
-        update_option( 'peaa_action_log', $log );
-    }
-}
+	$lock = peaa_acquire_log_lock();
 
-/**
- * Obtener estadísticas resumidas del log.
- *
- * @return array
- */
-function peaa_log_stats(): array {
-    $log = get_option( 'peaa_action_log', [] );
+	if ( null === $lock ) {
+		return;
+	}
 
-    $stats = [
-        'total'    => count( $log ),
-        'active'   => 0,
-        'reversed' => 0,
-        'by_action'=> [],
-    ];
+	try {
+		$log = get_option( 'peaa_action_log', [] );
 
-    foreach ( $log as $entry ) {
-        $action = $entry['action'] ?? 'unknown';
+		if ( ! is_array( $log ) || count( $log ) <= 500 ) {
+			return;
+		}
 
-        if ( $entry['reversed'] ) {
-            $stats['reversed']++;
-        } else {
-            $stats['active']++;
-        }
+		// Conservar todas las acciones activas y eliminar primero las revertidas
+		// más antiguas, manteniendo el orden cronológico del historial restante.
+		$to_remove = count( $log ) - 500;
 
-        $stats['by_action'][ $action ] = ( $stats['by_action'][ $action ] ?? 0 ) + 1;
-    }
+		foreach ( $log as $index => $entry ) {
+			if ( $to_remove <= 0 ) {
+				break;
+			}
 
-    return $stats;
+			if ( is_array( $entry ) && ! empty( $entry['reversed'] ) ) {
+				unset( $log[ $index ] );
+				$to_remove--;
+			}
+		}
+
+		update_option( 'peaa_action_log', array_values( $log ) );
+	} finally {
+		peaa_release_log_lock( $lock );
+	}
 }

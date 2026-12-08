@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function peaa_render_pro(): void {
-    if ( ! current_user_can( 'manage_options' ) ) {
+    if ( ! peaa_current_user_can_audit() ) {
         wp_die( 'No tienes permisos para ver esta p&aacute;gina.' );
     }
 
