@@ -3,7 +3,7 @@
  * Plugin Name:       PlusExpert Admin Audit
  * Plugin URI:        https://plusexpert.cl/admin-audit/
  * Description:       Audit administrator accounts, elevated capabilities and suspicious WordPress access.
- * Version: 1.10.4
+ * Version: 1.10.18
  * Author:            PlusExpert
  * Author URI:        https://plusexpert.cl
  * License:           GPLv2 or later
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'PEAA_VERSION',     '1.10.4' );
+define( 'PEAA_VERSION',     '1.10.18' );
 define( 'PEAA_DIR',         plugin_dir_path( __FILE__ ) );
 define( 'PEAA_URL',         plugin_dir_url( __FILE__ ) );
 define( 'PEAA_SLUG',        'plusexpert-admin-audit' );
@@ -29,7 +29,7 @@ define( 'PEAA_PRO_URL',    'https://plusexpert.cl/admin-audit/' );
 require_once PEAA_DIR . 'includes/detector.php';
 require_once PEAA_DIR . 'includes/actions.php';
 require_once PEAA_DIR . 'includes/log.php';
-require_once PEAA_DIR . 'includes/visibility-scan.php';
+require_once PEAA_DIR . 'includes/site-status.php';
 
 // ── Panel de administración ───────────────────────────────────────────────────
 require_once PEAA_DIR . 'admin/menu.php';
@@ -252,13 +252,13 @@ function peaa_enqueue_assets( string $hook ): void {
             'confirm_trust'   => '¿Confirmas que deseas marcar este usuario como confiable?',
             'loading'         => 'Aplicando…',
             'error_generic'   => 'Ocurrió un error. Inténtalo de nuevo.',
-            'scan_step1'      => 'Leyendo usuarios de la base de datos…',
-            'scan_step2'      => 'Comparando capacidades y roles…',
-            'scan_step3'      => 'Detectando inconsistencias…',
-            'scan_step4'      => 'Analizando hooks de visibilidad…',
+            'scan_step1'      => 'Revisando el estado general del sitio…',
+            'scan_step2'      => 'Leyendo usuarios de la base de datos…',
+            'scan_step3'      => 'Comparando capacidades y roles…',
+            'scan_step4'      => 'Detectando inconsistencias…',
             'scan_step5'      => 'Preparando resultados…',
-            'scan_done_clean' => 'Escaneo completado: no se detectaron administradores sospechosos.',
-            'scan_done_warn'  => 'Escaneo completado: se detectaron elementos que conviene revisar.',
+            'scan_done_clean' => 'Escaneo completado: no se detectaron indicadores que requieran atención.',
+            'scan_done_warn'  => 'Escaneo completado: se encontraron elementos que conviene revisar.',
         ],
     ] );
 }

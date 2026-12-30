@@ -1,7 +1,68 @@
+= 1.10.18 =
+* Added “Aprender más” educational links to the read-only Site Status checks for WordPress core, database, HTTPS, debugging mode, scheduled tasks (WP-Cron), installation type, and plugin/theme updates.
+* Preserved the existing “Ver plugins” and “Ver temas” administration links alongside the new educational links.
+* Educational links open in a new tab with `rel="noopener noreferrer"`. The existing PHP article link remains unchanged.
+* No changes to scanner detection, update execution, account detection, or remediation actions.
+
+= 1.10.17 =
+* The PHP “Aprender más” link opens in a new tab using target="_blank" and rel="noopener noreferrer".
+
+= 1.10.16 =
+* Added an “Aprender más” link to the PHP version check, pointing to the PlusExpert article explaining PHP and safe updates.
+
+= 1.10.15 =
+* Improved the site-status result layout by grouping each status badge and its related action link in a dedicated right-side column, preventing the action button from appearing visually detached from the finding text. On narrow screens, the badge and action remain aligned in a compact row.
+* No changes to scan logic, findings or actions.
+
+= 1.10.14 =
+* Removed the isolated “1.” prefix from “Estado general del sitio” so all dashboard module headings follow the same unnumbered visual style.
+* No changes to scan logic or results.
+
+= 1.10.13 =
+* Improved the site-status WordPress core check by comparing the installed version with the latest stable version reported by WordPress; distinguishes updated, update available and unverifiable states.
+* Added the available target version and backup/compatibility guidance when a WordPress core update is reported.
+* Expanded plugin and theme update findings to list affected component names when WordPress provides them.
+* Added direct administration links to the installed plugins and themes screens; no updates or settings are changed by the scan.
+
+= 1.10.12 =
+* Updated the FREE vs PRO comparison to reflect the current FREE site-status scan, WordPress/PHP/database details, HTTPS configuration, plugin/theme update information, WP_DEBUG, WP-Cron and Multisite checks.
+* Expanded the FREE comparison to include elevated-privilege account detection, inconsistent-capability review, account actions and available action history/reversions.
+* Clarified the comparison introduction and PRO description without changing scan or remediation functionality.
+
+= 1.10.11 =
+* Removed the visibility-hooks scanner from the scan process and results because its heuristic matches did not provide sufficiently actionable guidance.
+* Removed the related dashboard section, scan animation step, FREE feature item and PRO comparison entry.
+* Updated the readme to reflect the current scan scope.
+* No changes to administrator detection, privilege analysis, user actions or history.
+
+= 1.10.10 =
+* Changed the “Cuentas con privilegios elevados detectadas” accordion to start collapsed after scanning, matching the other result sections. Users can expand it when they want to inspect the accounts.
+* No changes to detection, scan results, or account actions.
+
+= 1.10.9 =
+* Removed the redundant “Volver a escanear” button and completion timestamp from the results area; the primary “Escanear ahora” control remains at the beginning of the scan workflow.
+* No changes to scan detection, results, or account actions.
+
+= 1.10.8 =
+* Ajustada la organización del escáner: el aviso de estado y las tarjetas de resumen de cuentas ahora se muestran dentro de «Cuentas con privilegios elevados detectadas».
+* Sin cambios en la lógica de detección ni en las acciones sobre usuarios.
+
 PlusExpert Admin Audit — Complete changelog
 ===========================================
 
 == Changelog ==
+= 1.10.8 =
+* Kept the detected privileged-account table inside its corresponding collapsible section and opened that section by default so the relationship between heading and results is immediately clear. The section remains collapsible; detection and account actions are unchanged.
+
+= 1.10.6 =
+* Organized scan results into independently collapsible, keyboard-accessible sections to reduce page length while keeping findings and details available.
+* Added visible result counts to accordion headers for site status, detected privileged accounts, managed users, inconsistent capabilities and visibility hooks.
+* Preserved the existing scan and remediation logic; this is a presentation-only development/test build.
+
+= 1.10.5 =
+* Added the initial read-only Site Status scanner module: WordPress and PHP versions, database information, HTTPS configuration, plugin/theme update counts, WP_DEBUG, WP-Cron and multisite status.
+* Added site-status results to the existing scan workflow; this is an incremental development/test build.
+
 = 1.10.4 =
 * Restored the missing peaa_log_stats() helper used by the dashboard and action history pages; statistics exclude superseded records from active actions while retaining pending/partial records for review.
 * Labeled superseded history entries as replaced by a later action instead of displaying them as completed.

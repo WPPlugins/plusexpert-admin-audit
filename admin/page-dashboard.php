@@ -64,14 +64,14 @@ function peaa_render_dashboard(): void {
                     <span class="dashicons dashicons-database-search peaa-scan-idle__main-icon"></span>
                 </div>
                 <div class="peaa-scan-idle__body">
-                    <h2 class="peaa-scan-idle__title">Auditoría de privilegios administrativos</h2>
+                    <h2 class="peaa-scan-idle__title">Escaneo general de WordPress</h2>
                     <p class="peaa-scan-idle__desc">
-                        Analiza cuentas administrativas, capacidades y señales de manipulación para ayudarte a detectar accesos no autorizados antes de que se conviertan en un problema.
+                        Revisa el estado general del sitio, el entorno de WordPress y señales relacionadas con la seguridad para ayudarte a identificar aspectos que conviene revisar.
                     </p>
                     <div class="peaa-features">
+                        <span class="peaa-feature"><span class="dashicons dashicons-admin-site-alt3"></span> Estado del sitio</span>
                         <span class="peaa-feature"><span class="dashicons dashicons-visibility"></span> Admins ocultos</span>
                         <span class="peaa-feature"><span class="dashicons dashicons-warning"></span> Capacidades sospechosas</span>
-                        <span class="peaa-feature"><span class="dashicons dashicons-code-standards"></span> Hooks de visibilidad</span>
                         <span class="peaa-feature"><span class="dashicons dashicons-admin-users"></span> Privilegios reales</span>
                     </div>
                 </div>
@@ -120,7 +120,7 @@ function peaa_render_dashboard(): void {
 /**
  * Renderizar el bloque de resultados.
  */
-function peaa_render_results( array $data, array $vis_data ): void {
+function peaa_render_results( array $data, array $site_status = [] ): void {
     $total      = $data['summary']['total_admins'];
     $suspicious = $data['summary']['total_suspicious'];
     $pending    = $data['summary']['pending_suspicious'];
@@ -152,6 +152,48 @@ function peaa_render_results( array $data, array $vis_data ): void {
     }
     ?>
 
+    <?php // ── Estado general del sitio: comprobaciones informativas ───────── ?>
+    <details class="peaa-accordion peaa-section peaa-site-status">
+        <summary class="peaa-accordion__summary">
+            <span class="peaa-accordion__title"><span class="dashicons dashicons-admin-site-alt3"></span> Estado general del sitio</span>
+            <span class="peaa-accordion__meta"><?php echo esc_html( count( $site_status ) ); ?> comprobaciones <span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span></span>
+        </summary>
+        <div class="peaa-accordion__content">
+        <div class="peaa-section__header">
+            <p class="peaa-section__desc">Información básica del entorno y configuraciones detectadas. Estas comprobaciones son informativas: no se ha cambiado ninguna configuración.</p>
+        </div>
+        <div class="peaa-site-status__list">
+            <?php foreach ( $site_status as $check ) : ?>
+                <article class="peaa-site-status__item">
+                    <div class="peaa-site-status__main">
+                        <strong><?php echo esc_html( $check['label'] ?? '' ); ?></strong>
+                        <span class="peaa-site-status__value"><?php echo esc_html( $check['value'] ?? 'No disponible' ); ?></span>
+                        <p><?php echo esc_html( $check['explanation'] ?? '' ); ?></p>
+                        <?php if ( ! empty( $check['recommendation'] ) ) : ?>
+                            <p class="peaa-site-status__recommendation"><strong>Recomendación:</strong> <?php echo esc_html( $check['recommendation'] ); ?></p>
+                        <?php endif; ?>
+                    </div>
+                    <div class="peaa-site-status__meta">
+                        <span class="peaa-site-status__badge peaa-site-status__badge--<?php echo esc_attr( $check['status'] ?? 'unknown' ); ?>">
+                            <?php
+                            $check_status = $check['status'] ?? 'unknown';
+                            echo esc_html( 'recommendation' === $check_status ? 'Revisar' : ( 'unknown' === $check_status ? 'No disponible' : ( 'success' === $check_status ? 'Actualizado' : 'Información' ) ) );
+                            ?>
+                        </span>
+                        <?php if ( ! empty( $check['action_url'] ) && ! empty( $check['action_label'] ) ) : ?>
+                            <a class="button button-secondary button-small peaa-site-status__action" href="<?php echo esc_url( $check['action_url'] ); ?>"<?php if ( ! empty( $check['action_target'] ) ) : ?> target="<?php echo esc_attr( $check['action_target'] ); ?>" rel="noopener noreferrer"<?php endif; ?>><?php echo esc_html( $check['action_label'] ); ?></a>
+                        <?php endif; ?>
+                        <?php if ( ! empty( $check['learn_url'] ) && ! empty( $check['learn_label'] ) ) : ?>
+                            <a class="button button-secondary button-small peaa-site-status__action" href="<?php echo esc_url( $check['learn_url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $check['learn_label'] ); ?></a>
+                        <?php endif; ?>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+        <p class="peaa-site-status__note">Admin Audit no realiza cambios durante el escaneo. Si decides aplicar alguna recomendación, crea primero una copia de seguridad completa y comprueba que puedas restaurarla.</p>
+        </div>
+    </details>
+
     <?php // ── Aviso de error de base de datos ───────────────────────────────── ?>
     <?php if ( ! empty( $data['summary']['database_error'] ) ) : ?>
         <div class="notice notice-error peaa-notice-inline" style="margin:12px 0;padding:10px 14px;">
@@ -167,6 +209,13 @@ function peaa_render_results( array $data, array $vis_data ): void {
         </div>
     <?php endif; ?>
 
+    <?php // ── Tabla principal ───────────────────────────────────────────────── ?>
+    <details class="peaa-accordion peaa-section">
+        <summary class="peaa-accordion__summary">
+            <span class="peaa-accordion__title"><span class="dashicons dashicons-database"></span> Cuentas con privilegios elevados detectadas</span>
+            <span class="peaa-accordion__meta"><?php echo esc_html( count( $data['admins_detected'] ) ); ?> cuentas <span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span></span>
+        </summary>
+        <div class="peaa-accordion__content">
     <div class="peaa-status-banner <?php echo esc_attr( $banner_class ); ?>">
         <div class="peaa-status-banner__icon">
             <span class="dashicons <?php echo $banner_class === 'peaa-status-banner--ok' ? 'dashicons-yes-alt' : ( $banner_class === 'peaa-status-banner--danger' ? 'dashicons-warning' : 'dashicons-search' ); ?>"></span>
@@ -232,20 +281,7 @@ function peaa_render_results( array $data, array $vis_data ): void {
 
     </div>
 
-    <?php // ── Barra de re-escaneo ───────────────────────────────────────────── ?>
-    <div class="peaa-rescan-bar">
-        <button id="peaa-btn-scan" class="peaa-btn-rescan button">
-            <span class="dashicons dashicons-update"></span> Volver a escanear
-        </button>
-        <span class="peaa-rescan-ts">
-            Escaneo completado: <strong id="peaa-last-ts"></strong>
-        </span>
-    </div>
-
-    <?php // ── Tabla principal ───────────────────────────────────────────────── ?>
-    <div class="peaa-section">
         <div class="peaa-section__header">
-            <h2><span class="dashicons dashicons-database"></span> Cuentas con privilegios elevados detectadas</h2>
             <p class="peaa-section__desc">
                 Listado de cuentas con roles administrativos, capacidades sensibles o nivel de usuario elevado detectados directamente en la base de datos.
             </p>
@@ -436,14 +472,19 @@ function peaa_render_results( array $data, array $vis_data ): void {
             </table>
         </div>
         <?php endif; ?>
-    </div>
+        </div>
+    </details>
 
 
     <?php // ── Usuarios gestionados ───────────────────────────────────────── ?>
     <?php if ( ! empty( $managed ) ) : ?>
-    <div class="peaa-section peaa-section--managed">
+    <details class="peaa-accordion peaa-section peaa-section--managed">
+        <summary class="peaa-accordion__summary">
+            <span class="peaa-accordion__title"><span class="dashicons dashicons-backup"></span> Usuarios gestionados</span>
+            <span class="peaa-accordion__meta"><?php echo esc_html( count( $managed ) ); ?> usuarios <span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span></span>
+        </summary>
+        <div class="peaa-accordion__content">
         <div class="peaa-section__header">
-            <h2><span class="dashicons dashicons-backup"></span> Usuarios gestionados</h2>
             <p class="peaa-section__desc">Usuarios sobre los que ya aplicaste una acción y que ya no aparecen en la lista principal de privilegios elevados. Se mantienen visibles por trazabilidad y para poder revertir cambios si fue necesario.</p>
         </div>
         <div class="peaa-table-wrap">
@@ -497,14 +538,19 @@ function peaa_render_results( array $data, array $vis_data ): void {
                 </tbody>
             </table>
         </div>
-    </div>
+        </div>
+    </details>
     <?php endif; ?>
 
     <?php // ── Capacidades inconsistentes ──────────────────────────────────── ?>
     <?php if ( ! empty( $data['hidden_admins'] ) ) : ?>
-    <div class="peaa-section peaa-section--warn">
+    <details class="peaa-accordion peaa-section peaa-section--warn">
+        <summary class="peaa-accordion__summary">
+            <span class="peaa-accordion__title"><span class="dashicons dashicons-warning"></span> Usuarios con capacidades inconsistentes</span>
+            <span class="peaa-accordion__meta"><?php echo esc_html( count( $data['hidden_admins'] ) ); ?> hallazgos <span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span></span>
+        </summary>
+        <div class="peaa-accordion__content">
         <div class="peaa-section__header">
-            <h2><span class="dashicons dashicons-warning"></span> Usuarios con capacidades inconsistentes</h2>
             <p class="peaa-section__desc">Usuarios cuyo rol o capacidades no siguen el patrón estándar. Pueden indicar manipulación directa de la base de datos.</p>
         </div>
         <div class="peaa-table-wrap">
@@ -521,39 +567,8 @@ function peaa_render_results( array $data, array $vis_data ): void {
                 </tbody>
             </table>
         </div>
-    </div>
-    <?php endif; ?>
-
-    <?php // ── Hooks de visibilidad ──────────────────────────────────────────── ?>
-    <?php if ( ! empty( $vis_data ) ) : ?>
-    <div class="peaa-section peaa-section--warn">
-        <div class="peaa-section__header">
-            <h2><span class="dashicons dashicons-code-standards"></span> Hooks de visibilidad detectados</h2>
-            <p class="peaa-section__desc">Hooks que pueden modificar qué usuarios son visibles o qué capacidades tienen. Requieren revisión manual.</p>
         </div>
-        <div class="peaa-table-wrap">
-            <table class="peaa-table wp-list-table widefat fixed striped">
-                <thead><tr><th>Hook</th><th>Tipo</th><th>Origen</th><th>Archivo</th><th>Posible efecto</th></tr></thead>
-                <tbody>
-                    <?php foreach ( $vis_data as $v ) : ?>
-                    <tr>
-                        <td><code><?php echo esc_html( $v['hook'] ); ?></code></td>
-                        <td><?php echo esc_html( $v['type'] ); ?></td>
-                        <td><?php echo esc_html( $v['slug'] ); ?></td>
-                        <td><span class="peaa-path" title="<?php echo esc_attr( $v['file'] ); ?>">…<?php echo esc_html( substr( $v['file'], -55 ) ); ?></span></td>
-                        <td class="peaa-text-dim"><?php echo esc_html( peaa_hook_label( $v['hook'] ) ); ?></td>
-                    </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
-        </div>
-    </div>
-    <?php endif; ?>
-
-    <?php if ( ! empty( $GLOBALS['peaa_visibility_scan_limited'] ) ) : ?>
-        <div class="notice notice-warning peaa-notice-inline" style="margin:12px 0;padding:10px 14px;">
-            <strong>Escaneo de código parcial:</strong> se alcanzó un límite de tiempo, archivos o tamaño. Revisa manualmente los componentes no analizados; la ausencia de coincidencias no garantiza que no existan hooks de ocultación.
-        </div>
+    </details>
     <?php endif; ?>
 
     <?php // ── Footer de contacto ────────────────────────────────────────────── ?>

@@ -77,17 +77,17 @@ function peaa_ajax_scan(): void {
 	}
 
 	$data     = peaa_scan();
-	$vis_data = peaa_scan_visibility();
+	$site_status = peaa_get_site_status();
 
 	ob_start();
-	peaa_render_results( $data, $vis_data );
+	peaa_render_results( $data, $site_status );
 	$html = ob_get_clean();
 
 	wp_send_json_success(
 		[
 			'html'    => $html,
 			'ts'      => current_time( 'd/m/Y H:i:s' ),
-			'summary' => $data['summary'],
+			'summary' => array_merge( $data['summary'], [ 'site_status_recommendations' => count( array_filter( $site_status, static function ( array $item ): bool { return ( $item['status'] ?? '' ) === 'recommendation'; } ) ) ] ),
 		]
 	);
 }

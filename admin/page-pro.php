@@ -15,24 +15,33 @@ function peaa_render_pro(): void {
     }
 
     $groups = [
-        'FUNCIONES BASE' => [
-            [ 'label' => 'Escaneo manual',                            'free' => true,  'pro' => true ],
-            [ 'label' => 'Detecci&oacute;n de administradores ocultos', 'free' => true,  'pro' => true ],
-            [ 'label' => 'Reparaci&oacute;n de administradores sospechosos', 'free' => true,  'pro' => true ],
-            [ 'label' => 'Detecci&oacute;n de hooks de ocultaci&oacute;n', 'free' => true,  'pro' => true ],
+        'DIAGNÓSTICO DEL SITIO' => [
+            [ 'label' => 'Escaneo manual del sitio', 'free' => true, 'pro' => true ],
+            [ 'label' => 'Versión y estado de WordPress', 'free' => true, 'pro' => true ],
+            [ 'label' => 'Versión de PHP y base de datos', 'free' => true, 'pro' => true ],
+            [ 'label' => 'Configuración HTTPS', 'free' => true, 'pro' => true ],
+            [ 'label' => 'Actualizaciones pendientes de plugins y temas', 'free' => true, 'pro' => true ],
+            [ 'label' => 'Revisión de WP_DEBUG y WP-Cron', 'free' => true, 'pro' => true ],
+            [ 'label' => 'Detección de instalación Multisite', 'free' => true, 'pro' => true ],
+        ],
+        'USUARIOS Y PRIVILEGIOS' => [
+            [ 'label' => 'Detección de administradores y cuentas con privilegios elevados', 'free' => true, 'pro' => true ],
+            [ 'label' => 'Identificación de capacidades inconsistentes', 'free' => true, 'pro' => true ],
+            [ 'label' => 'Gestión de cuentas detectadas y registro de acciones', 'free' => true, 'pro' => true ],
+            [ 'label' => 'Historial de acciones y reversiones disponibles', 'free' => true, 'pro' => true ],
         ],
         'FUNCIONES PRO' => [
-            [ 'label' => 'Sitio Protegido',                           'free' => false, 'pro' => true ],
-            [ 'label' => 'Monitoring continuo',                        'free' => false, 'pro' => true ],
-            [ 'label' => 'Registro de Incidentes',                     'free' => false, 'pro' => true ],
-            [ 'label' => 'Alertas por correo',                         'free' => false, 'pro' => true ],
-            [ 'label' => 'Watchdog de cambios',                        'free' => false, 'pro' => true ],
-            [ 'label' => 'Hardening opcional',                         'free' => false, 'pro' => true ],
-            [ 'label' => 'Registro de auditor&iacute;a',               'free' => false, 'pro' => true ],
-            [ 'label' => 'Protecci&oacute;n continua',                 'free' => false, 'pro' => true ],
+            [ 'label' => 'Sitio Protegido', 'free' => false, 'pro' => true ],
+            [ 'label' => 'Monitoring continuo', 'free' => false, 'pro' => true ],
+            [ 'label' => 'Registro de Incidentes', 'free' => false, 'pro' => true ],
+            [ 'label' => 'Alertas por correo', 'free' => false, 'pro' => true ],
+            [ 'label' => 'Watchdog de cambios', 'free' => false, 'pro' => true ],
+            [ 'label' => 'Hardening opcional', 'free' => false, 'pro' => true ],
+            [ 'label' => 'Registro de auditoría avanzado', 'free' => false, 'pro' => true ],
+            [ 'label' => 'Protección continua', 'free' => false, 'pro' => true ],
         ],
         'SOPORTE' => [
-            [ 'label' => 'Soporte prioritario',                        'free' => false, 'pro' => true ],
+            [ 'label' => 'Soporte prioritario', 'free' => false, 'pro' => true ],
         ],
     ];
     ?>
@@ -66,7 +75,7 @@ function peaa_render_pro(): void {
             <div class="peaa-section__header">
                 <h2><span class="dashicons dashicons-chart-bar"></span> Comparativa Free vs PRO</h2>
                 <p class="peaa-section__desc">
-                    La versi&oacute;n gratuita incluye herramientas esenciales de auditor&iacute;a. PlusExpert Admin Audit PRO agrega monitorizaci&oacute;n continua, Sitio Protegido, alertas por correo y soporte prioritario.
+                    La versi&oacute;n FREE permite revisar el estado general del sitio y auditar cuentas con privilegios elevados. PRO agrega monitorizaci&oacute;n continua, protecci&oacute;n y herramientas avanzadas.
                 </p>
             </div>
 
@@ -117,7 +126,7 @@ function peaa_render_pro(): void {
         <div class="peaa-upgrade-card">
             <div class="peaa-upgrade-card__content">
                 <h2>Lleva la seguridad de WordPress al siguiente nivel</h2>
-                <p>PlusExpert Admin Audit PRO incluye monitorizaci&oacute;n continua, Sitio Protegido, alertas por correo, Watchdog de cambios, hardening opcional y herramientas profesionales de auditor&iacute;a en un &uacute;nico panel.</p>
+                <p>PlusExpert Admin Audit PRO ampl&iacute;a la auditor&iacute;a con monitorizaci&oacute;n continua, Sitio Protegido, alertas por correo, Watchdog de cambios y herramientas avanzadas de protecci&oacute;n.</p>
             </div>
             <div class="peaa-upgrade-card__action">
                 <a href="<?php echo esc_url( PEAA_PRO_URL ); ?>"

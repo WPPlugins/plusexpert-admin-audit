@@ -95,7 +95,7 @@
                 } );
 
                 var summary = data.summary || {};
-                if ( summary.database_error || parseInt( summary.pending_suspicious || 0, 10 ) > 0 || parseInt( summary.total_suspicious || 0, 10 ) > 0 || parseInt( summary.hidden_count || 0, 10 ) > 0 ) {
+                if ( summary.database_error || parseInt( summary.pending_suspicious || 0, 10 ) > 0 || parseInt( summary.total_suspicious || 0, 10 ) > 0 || parseInt( summary.hidden_count || 0, 10 ) > 0 || parseInt( summary.site_status_recommendations || 0, 10 ) > 0 ) {
                     showNotice( '⚠ ' + i18n.scan_done_warn, 'success' );
                 } else {
                     showNotice( '✓ ' + i18n.scan_done_clean, 'success' );

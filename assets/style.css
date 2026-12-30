@@ -381,3 +381,40 @@
 }
 
 
+
+
+/* ── Estado general del sitio (Admin Audit 2.0 - primera pieza) ─────────── */
+.peaa-site-status__list { display: grid; gap: 10px; }
+.peaa-site-status__item { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 13px 15px; border: 1px solid var(--peaa-border); border-radius: var(--peaa-radius); background: var(--peaa-white); }
+.peaa-site-status__main { min-width: 0; }
+.peaa-site-status__main > strong { display: block; color: var(--peaa-text); margin-bottom: 3px; }
+.peaa-site-status__value { display: block; font-weight: 600; color: var(--peaa-text); margin-bottom: 5px; }
+.peaa-site-status__main p { margin: 4px 0 0; color: var(--peaa-text-dim); font-size: .82rem; line-height: 1.5; }
+.peaa-site-status__main .peaa-site-status__recommendation { margin-top: 7px; color: var(--peaa-text); }
+.peaa-site-status__meta { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; min-width: 104px; }
+.peaa-site-status__badge { flex: 0 0 auto; display: inline-block; padding: 3px 8px; border-radius: 999px; background: var(--peaa-bg); color: var(--peaa-text-dim); font-size: .72rem; font-weight: 600; }
+.peaa-site-status__badge--recommendation { background: var(--peaa-warn-bg); color: var(--peaa-warn); }
+.peaa-site-status__badge--success { background: #e8f5ec; color: #176b35; }
+.peaa-site-status__action { margin-top: 0 !important; white-space: nowrap; }
+.peaa-site-status__badge--unknown { background: var(--peaa-bg); color: var(--peaa-text-dim); }
+.peaa-site-status__note { margin: 14px 0 0; padding: 10px 12px; border-left: 3px solid var(--peaa-blue); background: var(--peaa-bg); color: var(--peaa-text-dim); font-size: .8rem; line-height: 1.5; }
+@media (max-width: 600px) { .peaa-site-status__item { flex-direction: column; gap: 8px; } .peaa-site-status__meta { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; } }
+
+
+/* ── Resultados plegables: acordeones accesibles ───────────────────────── */
+.peaa-accordion { overflow: hidden; }
+.peaa-accordion > .peaa-accordion__summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 18px; cursor: pointer; list-style: none; color: var(--peaa-text); font-weight: 600; }
+.peaa-accordion > .peaa-accordion__summary::-webkit-details-marker { display: none; }
+.peaa-accordion > .peaa-accordion__summary::marker { content: ''; }
+.peaa-accordion__title { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.peaa-accordion__title .dashicons { flex: 0 0 auto; }
+.peaa-accordion__meta { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; color: var(--peaa-text-dim); font-size: .78rem; font-weight: 500; }
+.peaa-accordion__meta .dashicons { transition: transform .18s ease; }
+.peaa-accordion[open] > .peaa-accordion__summary { border-bottom: 1px solid var(--peaa-border); }
+.peaa-accordion[open] > .peaa-accordion__summary .dashicons-arrow-down-alt2 { transform: rotate(180deg); }
+.peaa-accordion__summary:focus-visible { outline: 2px solid var(--peaa-blue); outline-offset: -2px; }
+.peaa-accordion__content { padding: 0 16px 16px; }
+.peaa-accordion__content > .peaa-section__header { padding-top: 13px; }
+.peaa-accordion__content > .peaa-section__header h2 { display: none; }
+.peaa-accordion__content > .peaa-section__header p { margin-top: 0; }
+@media (max-width: 600px) { .peaa-accordion > .peaa-accordion__summary { align-items: flex-start; flex-direction: column; gap: 5px; padding: 13px; } .peaa-accordion__content { padding: 0 10px 12px; } }
